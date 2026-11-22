@@ -1,0 +1,4 @@
+date,mean_ndvi,matched_avg_temp_c,source_ndvi,source_temp
+2024-06-25,0.3074,38.76,MODIS (Planetary Computer),NASA POWER
+2025-06-26,0.3413,31.10,MODIS (Planetary Computer),NASA POWER
+2026-07-12,0.3742,37.97,MODIS (Planetary Computer),NASA POWER
