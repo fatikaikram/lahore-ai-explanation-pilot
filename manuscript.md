@@ -69,7 +69,7 @@ Vegetation was represented using NDVI, a satellite-based measure of vegetation g
 
 ### 4.4 Date Matching
 
-Each NDVI observation was matched with the nearest available temperature observation within a ten-day tolerance. The matched average temperatures were 38.76 °C, 31.10 °C, and 37.97 °C, respectively. This permitted a simple comparison while recognizing that the observations were not necessarily measured at exactly the same time. Two observations were from June and one from July; seasonal differences may therefore affect the comparison. The temperature and NDVI products also differ in spatial and temporal resolution. The comparison was consequently treated as descriptive rather than causal or statistically conclusive.
+Each NDVI observation was matched with the nearest available temperature observation within a ten-day tolerance. The matched average temperatures were 38.76 °C, 31.10 °C, and 34.07 °C, respectively. This permitted a simple comparison while recognizing that the observations were not necessarily measured at exactly the same time. Two observations were from June and one from July; seasonal differences may therefore affect the comparison. The temperature and NDVI products also differ in spatial and temporal resolution. The comparison was consequently treated as descriptive rather than causal or statistically conclusive.
 
 ### 4.5 Analysis Workflow
 
@@ -95,13 +95,13 @@ The vegetation pilot contains three MODIS NDVI observations for the defined Laho
 |---------------|-----------|-----------------------------|
 | 25 June 2024  | 0.3074    | 38.76 °C                    |
 | 26 June 2025  | 0.3413    | 31.10 °C                    |
-| 12 July 2026  | 0.3742    | 37.97 °C                    |
+| 12 July 2026  | 0.3742    | 34.07°C                    |
 
 **Table 1.** Matched NDVI–temperature observations.
 
 ### 5.3 Temperature–NDVI Pilot Comparison
 
-The matched comparison shows that NDVI increased at each step, while average temperature first decreased and then increased. The 2025 observation had a higher NDVI and a lower temperature than the 2024 observation. However, the 2026 observation had the highest NDVI and a temperature nearly as high as the 2024 value. The three observations therefore do not show a consistent inverse relationship.
+The matched comparison shows that NDVI increased at each step, while average temperature first decreased and then increased. The 2025 observation had a higher NDVI(0.3413) and a lower temperature (31.10 °C) than the 2024 observation (0.3074 and 38.76 °C).The 2026 observation had the highest NDVI(0.3742) and a temperature  34.07 °C, which was higher than 2025 but still lower than 2024. The three observations therefore do not show a consistent inverse relationship between NDVI and temperature: as NDVI arose steadily in three years while temperature fluctuated up and down showing no consistent link between the two.
 
 ## 6 Multilingual AI-Explanation Evaluation
 
@@ -144,7 +144,7 @@ The multilingual test therefore suggests that the tested AI system preserved the
 
 ## 7 Discussion
 
-The three selected NDVI observations increased from 0.3074 in June 2024 to 0.3413 in June 2025 and 0.3742 in July 2026. Matched average temperature decreased from 38.76 °C to 31.10 °C and then increased to 37.97 °C. The pilot therefore does not show a consistent inverse relationship in which higher NDVI is always linked with lower temperature.
+The three selected NDVI observations increased from 0.3074 in June 2024 to 0.3413 in June 2025 and 0.3742 in July 2026. Matched average temperature decreased from 38.76 °C to 31.10 °C and then increased to 34.07 °C. The pilot therefore does not show a consistent inverse relationship in which higher NDVI is always linked with lower temperature.
 
 This finding should not be interpreted as evidence that vegetation has no cooling effect. Rather, the pilot is too small to estimate that relationship reliably. The observations were collected on different dates, two in June and one in July, and temperature may also be influenced by rainfall, humidity, cloud cover, wind, soil moisture, and other conditions. In addition, NASA POWER and MODIS measure different variables at different spatial and temporal scales.
 
@@ -167,7 +167,7 @@ This exploratory pilot has several important limitations:
 
 This project developed a small, reproducible pilot for examining recent temperature and vegetation data in Lahore. A Python workflow was used to load, inspect, and visualize daily NASA POWER temperature data from 2024 through 12 August 2026. Three MODIS NDVI observations were then extracted for a defined Lahore-area study boundary and matched with nearby temperature observations.
 
-NDVI increased from 0.3074 to 0.3413 and then 0.3742, while matched temperature decreased from 38.76 °C to 31.10 °C and then increased to 37.97 °C. The selected observations therefore did not show a consistent relationship between higher NDVI and lower temperature. Because the comparison contained only three observations from different dates and months, it cannot establish correlation, causation, or a general trend for Lahore.
+NDVI increased from 0.3074 to 0.3413 and then 0.3742, while matched temperature decreased from 38.76 °C to 31.10 °C and then increased to 34.07 °C. The selected observations therefore did not show a consistent relationship between higher NDVI and lower temperature. Because the comparison contained only three observations from different dates and months, it cannot establish correlation, causation, or a general trend for Lahore.
 
 The multilingual evaluation produced accurate and cautious explanations in English, Urdu, and Roman Urdu, with each response receiving 8/8 under the project rubric. This result is limited to the tested system and conditions. The main contribution is a transparent, beginner-reproducible workflow that combines temperature data, satellite-derived vegetation data, documented limitations, and multilingual AI evaluation.
 
