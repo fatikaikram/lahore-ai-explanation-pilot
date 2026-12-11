@@ -1,16 +1,16 @@
 # A Reproducible Multilingual AI-Explanation Pilot
 
-**Recent Lahore Temperature and Vegetation Data**  
+## Recent Lahore Temperature and Vegetation Data  
 Exploratory Pilot Study  
 
 Prepared by Fatika Ikram  
-25 August 2026
+25 August 2026 
 
 ---
 
 ## Abstract
 
-Urban heat is an important environmental concern in rapidly growing cities such as Lahore, where changes in built-up land and vegetation may influence surface heating. This exploratory pilot developed a reproducible Python workflow that combined recent Lahore temperature data with satellite-derived vegetation observations and a multilingual AI-explanation evaluation. Daily temperature data from NASA POWER were analyzed from 1 January 2024 through 12 August 2026. Three MODIS NDVI observations were extracted for a defined Lahore-area study boundary and matched with nearby temperature observations. The temperature data showed a repeating seasonal pattern. NDVI increased across the three selected observations, from 0.3074 in 2024 to 0.3413 in 2025 and 0.3742 in 2026, while matched temperature first decreased and then increased. Therefore, the three observations did not show a consistent relationship between higher NDVI and lower temperature. The same evidence was presented to Claude in English, Urdu, and Roman Urdu. All three responses accurately described the pattern and recognized that three observations cannot establish correlation or causation, receiving 8/8 on a four-criterion rubric. The study demonstrates a transparent and reproducible pilot framework but does not provide a causal estimate of vegetation cooling. Future research should use larger, better-matched datasets, smaller spatial units, additional weather variables, and independent evaluation of multilingual AI responses.
+Urban heat is an important environmental concern in rapidly growing cities such as Lahore, where changes in built-up land and vegetation may influence surface heating. This exploratory pilot developed a reproducible Python workflow that combined recent Lahore temperature data with satellite-derived vegetation observations and a multilingual AI-explanation evaluation. Daily temperature data from NASA POWER were analyzed from 1 January 2024 through 12 August 2026. Three MODIS NDVI observations were extracted for a defined Lahore-area study boundary and matched with nearby temperature observations. The temperature data showed a repeating seasonal pattern. NDVI increased across the three selected observations, from 0.3074 in 2024 to 0.3413 in 2025 and 0.3742 in 2026, while matched temperature first decreased and then increased. Therefore, the three observations did not show a consistent relationship between higher NDVI and lower temperature. The same evidence was presented to Claude in English, Urdu, and Roman Urdu, and its responses were evaluated. All three responses accurately described the pattern and recognized that three observations cannot establish correlation or causation. Each response received 8/8 on a four-criterion rubric. The study demonstrates a transparent and reproducible pilot framework but does not provide a causal estimate of vegetation cooling. Future research should use larger, better-matched datasets, smaller spatial units, additional weather variables, and independent evaluation of multilingual AI responses.
 
 **Keywords:** Lahore; urban heat; NDVI; NASA POWER; MODIS; reproducibility; multilingual AI evaluation
 
@@ -18,7 +18,7 @@ Urban heat is an important environmental concern in rapidly growing cities such 
 
 ## 1 Introduction
 
-Urban heat is a real problem because roads, roofs, and concrete absorb solar energy and can retain heat after sunset. Satellite research often examines this process through land-surface temperature (LST), which describes the temperature of the ground and built surfaces rather than the air temperature people directly experience. That distinction matters, but LST remains useful for examining how urban growth, land cover, and green space are associated with surface heating.
+Urban heat is a significant environmental concern because roads, roofs, and concrete absorb solar energy and can retain heat after sunset. Satellite research often examines this process through land-surface temperature (LST), which describes the temperature of the ground and built surfaces rather than the air temperature people directly experience. That distinction matters, but LST remains useful for examining how urban growth, land cover, and green space are associated with surface heating.
 
 Lahore was selected because it is a large and rapidly changing city whose urban expansion has affected land cover and green space. Previous studies have used Landsat imagery to examine land-use change, vegetation, parks, LST, and surface urban heat islands in Lahore [1–3, 7, 8]. In general, those studies report warmer conditions over built-up or barren surfaces and cooler conditions in greener areas, although the strength of the relationship varies by season, location, and method.
 
@@ -61,7 +61,7 @@ The study focuses on Lahore, Pakistan, represented by a bounding box extending a
 
 ### 4.2 Temperature Data
 
-Daily temperature data were collected from the NASA POWER Data Access Viewer and API for 1 January 2024 through 12 August 2026 [5]. After cleaning, the dataset contained 955 observations and six variables: year, month, day, average temperature (T2M), daily maximum temperature (T2M_MAX), and daily minimum temperature (T2M_MIN). The 2026 data are year-to-date only. The fields were loaded into Python with pandas, checked for dimensions and missing values, and combined into a single date column. Matplotlib was used to create a daily time-series chart of average temperature.
+Daily temperature data were collected from the NASA POWER Data Access Viewer and API for 1 January 2024 through 12 August 2026 [5]. After cleaning, the dataset contained 955 observations and six variables: year, month, day, daily average air temperature at 2 meters (T2M), daily maximum temperature (T2M_MAX), and daily minimum temperature (T2M_MIN). The 2026 data are year-to-date only. The fields were loaded into Python with pandas, checked for dimensions and missing values, and combined into a single date column. Matplotlib was used to create a daily time-series chart of average temperature.
 
 ### 4.3 Vegetation Data
 
@@ -95,13 +95,13 @@ The vegetation pilot contains three MODIS NDVI observations for the defined Laho
 |---------------|-----------|-----------------------------|
 | 25 June 2024  | 0.3074    | 38.76 °C                    |
 | 26 June 2025  | 0.3413    | 31.10 °C                    |
-| 12 July 2026  | 0.3742    | 34.07°C                    |
+| 12 July 2026  | 0.3742    | 34.07 °C                    |
 
 **Table 1.** Matched NDVI–temperature observations.
 
 ### 5.3 Temperature–NDVI Pilot Comparison
 
-The matched comparison shows that NDVI increased at each step, while average temperature first decreased and then increased. The 2025 observation had a higher NDVI(0.3413) and a lower temperature (31.10 °C) than the 2024 observation (0.3074 and 38.76 °C).The 2026 observation had the highest NDVI(0.3742) and a temperature  34.07 °C, which was higher than 2025 but still lower than 2024. The three observations therefore do not show a consistent inverse relationship between NDVI and temperature: as NDVI arose steadily in three years while temperature fluctuated up and down showing no consistent link between the two.
+The matched comparison shows that NDVI increased at each step, while average temperature first decreased and then increased. The 2025 observation had a higher NDVI (0.3413) and a lower temperature (31.10 °C) than the 2024 observation (0.3074 and 38.76 °C). The 2026 observation had the highest NDVI (0.3742) and a temperature of 34.07 °C, which was higher than 2025 but still lower than 2024. The three observations therefore do not show a consistent inverse relationship between NDVI and temperature: as NDVI increased steadily across the three selected observations, while temperature fluctuated, showing no consistent relationship between the two.
 
 ## 6 Multilingual AI-Explanation Evaluation
 
