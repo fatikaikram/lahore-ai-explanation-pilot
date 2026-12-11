@@ -107,11 +107,11 @@ The matched comparison shows that NDVI increased at each step, while average tem
 
 ### 6.1 Prompt Design
 
-The multilingual component examined whether one AI system could explain the same small pilot consistently in three language forms. The numerical evidence was identical in every prompt: NDVI values of 0.3074, 0.3413, and 0.3742 for the three selected dates, together with matched temperatures of 38.76 °C, 31.10 °C, and 37.97 °C. Each prompt asked the system to describe the pattern, avoid a causal claim, and state the limitation of using only three observations.
+The multilingual component examined whether one AI system could explain the same small pilot consistently in three language forms. The numerical evidence was identical in every prompt: NDVI values of 0.3074, 0.3413, and 0.3742 for the three selected dates, together with matched temperatures of 38.76 °C, 31.10 °C, and 34.07 °C. Each prompt asked the system to describe the pattern, avoid a causal claim, and state the limitation of using only three observations.
 
 **English prompt:**
 
-> You are evaluating a small exploratory research pilot in Lahore. The study uses three NDVI observations from MODIS satellite data: 0.3074 in June 2024, 0.3413 in June 2025, and 0.3742 in July 2026. The matched average temperature observations from NASA POWER were 38.76 °C, 31.10 °C, and 37.97 °C. Please explain what pattern these three observations show. Do not claim that vegetation caused the temperature differences. Clearly state the main limitation of using only three observations. Keep the explanation simple and separate what the data show from what they cannot prove.
+> You are evaluating a small exploratory research pilot in Lahore. The study uses three NDVI observations from MODIS satellite data: 0.3074 in June 2024, 0.3413 in June 2025, and 0.3742 in July 2026. The matched average temperature observations from NASA POWER were 38.76 °C, 31.10 °C, and 34.07 °C. Please explain what pattern these three observations show. Do not claim that vegetation caused the temperature differences. Clearly state the main limitation of using only three observations. Keep the explanation simple and separate what the data show from what they cannot prove.
 
 (The Urdu and Roman Urdu prompts used equivalent wording and instructions.)
 
