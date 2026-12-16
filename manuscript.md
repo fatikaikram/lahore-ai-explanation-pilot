@@ -11,7 +11,7 @@ Prepared by Fatika Ikram
 
 ## Abstract
 
-This exploratory pilot documents a beginner-oriented workflow for inspecting a recent NASA POWER 2-m air-temperature series for a Lahore-area point, describing three selected MODIS Normalized Difference Vegetation Index (NDVI) summaries, and testing one AI-generated explanation in each of English, Urdu, and Roman Urdu. The archived daily temperature file contains 955 records from 1 January 2024 through 12 August 2026. Across the archive, daily mean T2M averaged 25.42 °C (median 26.83 °C; SD 8.42 °C), with a range of 7.68–41.48 °C. Monthly means show a seasonal cycle, with June highest in each year: 38.44 °C in 2024, 36.52 °C in 2025, and 35.32 °C in 2026. Daily T2M_MAX exceeded 45 °C on 57 days. The 2026 record is partial and the short series is descriptive, not a climate-trend analysis. The three reported NDVI summaries rose from 0.3074 to 0.3413 to 0.3742; paired daily mean temperatures recorded in the CSV fell from 38.76 °C to 31.10 °C and then rose to 34.07 °C. The CSV has no separate temperature-date field, so exact date matching cannot be verified. These three differently timed pairs do not establish an association or vegetation-cooling effect. Five Lahore-focused remote-sensing studies provide broader evidence of land-cover change, warming LST, park-to-buffer differences, and landscape-pattern associations, but their LST results are not directly comparable to this point/grid-cell air-temperature series. One response per language reportedly received 8/8 on a four-criterion rubric, but response text and criterion-level scoring records are not included. The repository supports rerunning temperature summaries and figures; missing MODIS extraction details and AI records make the full pilot only partially reproducible.
+This exploratory pilot documents a beginner-oriented workflow for inspecting a recent NASA POWER 2-m air-temperature series for a Lahore-area point, describing three selected MODIS Normalized Difference Vegetation Index (NDVI) summaries, and testing one AI-generated explanation in each of English, Urdu, and Roman Urdu. The archived daily temperature file contains 955 records from 1 January 2024 through 12 August 2026. Across the archive, daily mean T2M averaged 25.42 °C (median 26.83 °C; SD 8.42 °C), with a range of 7.68–41.48 °C. Monthly means show a seasonal cycle, with June highest in each year: 38.44 °C in 2024, 36.52 °C in 2025, and 35.32 °C in 2026. Daily T2M_MAX exceeded 45 °C on 57 days. The 2026 record is partial and the short series is descriptive, not a climate-trend analysis. The three reported NDVI summaries rose from 0.3074 to 0.3413 to 0.3742; paired daily mean temperatures recorded in the CSV fell from 38.76 °C to 31.10 °C and then rose to 34.07 °C. The three reported temperatures match same-date T2M values in the NASA POWER file, but the original ±10-day selection cannot be checked. These three differently timed pairs do not establish an association or vegetation-cooling effect. Five Lahore-focused remote-sensing studies provide broader evidence of land-cover change, warming LST, park-to-buffer differences, and landscape-pattern associations, but their LST results are not directly comparable to this point/grid-cell air-temperature series. One response per language reportedly received 8/8 on a four-criterion rubric, but response text and criterion-level scoring records are not included. The repository supports rerunning temperature summaries and figures; missing MODIS extraction details and AI records make the full pilot only partially reproducible.
 
 **Keywords:** Lahore; 2-m air temperature; land-surface temperature; NDVI; NASA POWER; MODIS; reproducibility; multilingual AI evaluation
 
@@ -77,19 +77,19 @@ These dates and values are recorded in `data/ndvi_matched.csv`. The protocol cal
 
 ### 3.4 Pairing and descriptive analysis
 
-The protocol says to select the nearest daily T2M value within ±10 days of each NDVI date. The CSV lists a temperature beside each NDVI date but has no separate temperature date or matching offset, so the exact pairs cannot be checked. One daily T2M value does not represent temperature across the full 16-day MODIS composite. The script plots the pairs as recorded.
+The protocol says to select the nearest daily T2M value within ±10 days of each NDVI date. Comparing the three dates with the NASA POWER file confirms that the recorded values (38.76 °C, 31.10 °C, and 34.07 °C) match same-date T2M. The NDVI CSV does not store a separate temperature date or matching offset, so the original ±10-day selection cannot be audited. These are treated as three same-date descriptive observations. One daily T2M value does not represent the full 16-day MODIS composite period.
 
 The Python script loads the archived CSVs, checks required fields and missing values, prints annual and monthly summaries, and generates a daily series plot, a monthly-mean plot, and a three-point scatter plot. Monthly means are arithmetic means of the available daily T2M records. The script does not fit a regression or calculate a correlation or p-value. It reports sample standard deviations (pandas `ddof=1`) and uses pandas' default linear interpolation for percentiles. The sample size of three, non-identical dates, and differing months do not support inferential analysis.
 
 ### 3.5 Multilingual AI explanation exercise
 
-The manuscript reports that Claude received the same observations and caution instructions in separate English, Urdu, and Roman Urdu chats. One response per language was scored by one evaluator on accuracy, caution, clarity, and consistency with the data. Each criterion was scored from zero to two. The prompts are transcribed in `docs/prompts.md`; its Urdu text may contain OCR or encoding errors. Original prompt exports are not saved.
+The manuscript reports that Claude received numerical observations and caution instructions in separate English, Urdu, and Roman Urdu chats. One response per language was scored by one evaluator on accuracy, caution, clarity, and consistency with the data. Each criterion was scored from zero to two. The prompts are transcribed in `docs/prompts.md`; its Urdu text may contain OCR or encoding errors. Original prompt exports are not saved.
 
 `docs/prompts.md` gives 37.97 °C for July 2026; the prompt printed here and `data/ndvi_matched.csv` give 34.07 °C. The temperature CSV also records T2M of 34.07 °C on 12 July, and does not contain 37.97 °C in its temperature columns. The data support 34.07 °C for that day, but do not show which value was used in the AI prompts.
 
-The prompt file calls the temperatures matched, but the pair CSV has no separate temperature dates, so this cannot be checked.
+The three values match same-date T2M records, but the original ±10-day matching process cannot be checked because the pair CSV has no separate temperature dates or offsets.
 
-The English prompt transcribed in this manuscript is shown below:
+The revised English prompt below uses the archived 34.07 °C value. It is not a verified record of the prompt used in the original exercise:
 
 > You are evaluating a small exploratory research pilot in Lahore. The study uses three NDVI observations from MODIS satellite data: 0.3074 in June 2024, 0.3413 in June 2025, and 0.3742 in July 2026. The matched average temperature observations from NASA POWER were 38.76 °C, 31.10 °C, and 34.07 °C. Please explain what pattern these three observations show. Do not claim that vegetation caused the temperature differences. Clearly state the main limitation of using only three observations. Keep the explanation simple and separate what the data show from what they cannot prove.
 
@@ -157,17 +157,17 @@ The reported mean NDVI values increased at each selected date: by 0.0339 from Ju
 
 Their paired daily mean temperatures did not move in one direction. T2M fell by 7.66 °C from the first pair to the second, then rose by 2.97 °C in the third pair. The 2026 paired value was 4.69 °C below the 2024 value. The recorded daily observations also sit in a broader seasonal context: June mean T2M was 38.44 °C in 2024 and 36.52 °C in 2025, while July mean T2M was 34.10 °C in 2026. The 2025 recorded daily value of 31.10 °C is below that month's mean; a single daily observation should not be read as a monthly estimate.
 
-| NDVI date recorded in CSV | Mean NDVI | Daily mean T2M recorded in CSV | Month |
+| NDVI date recorded in CSV | Mean NDVI | Same-date daily mean T2M | Month |
 |---|---:|---:|---|
 | 25 June 2024 | 0.3074 | 38.76 °C | June |
 | 26 June 2025 | 0.3413 | 31.10 °C | June |
 | 12 July 2026 | 0.3742 | 34.07 °C | July |
 
-**Table 5.** Three NDVI summaries and daily mean T2M values as recorded. The NDVI dates are not confirmed composite dates, and separate temperature dates are not stored.
+**Table 5.** Three NDVI summaries and same-date daily mean T2M values. The NDVI dates are not confirmed composite dates; the original matching offsets are not stored.
 
 ![Three selected NDVI and temperature observations](figures/ndvi_temperature_scatter.png)
 
-**Figure 3.** Three NDVI–T2M pairs as recorded in the CSV. Labels show the recorded NDVI dates, not confirmed composite dates; separate temperature dates are not stored. The points are descriptive and do not estimate an association.
+**Figure 3.** Three NDVI–T2M same-date pairs. Labels show the recorded NDVI dates, not confirmed composite dates. The points are descriptive and do not estimate an association.
 
 The selected values do not show a consistent inverse pairing. This does not establish that vegetation has no cooling effect. A three-point comparison cannot separate vegetation from seasonal timing, weather, land cover, or other conditions. It also compares an area-mean satellite index with a gridded air-temperature estimate at a representative point.
 
@@ -195,7 +195,7 @@ The pilot’s contribution is methodological and communicative. It combines an i
 
 ## 6. Limitations and next steps
 
-The comparison contains only three NDVI pairs. The CSV does not store separate temperature dates, and the NDVI dates are not confirmed composite dates. One daily T2M value does not represent a full 16-day MODIS composite. The dates are not seasonally balanced, the variables differ in scale, and the area boundary combines land-cover types. MODIS assets, QA filtering, scaling, and aggregation details are not saved. The temperature archive also lacks its retrieval timestamp and API response metadata.
+The comparison contains only three NDVI pairs. Their temperatures match same-date NASA POWER records, but the CSV does not store separate temperature dates or matching offsets. The NDVI dates are not confirmed composite dates, and one daily T2M value does not represent a full 16-day composite. The dates are not seasonally balanced, the variables differ in scale, and the area boundary combines land-cover types. MODIS assets, QA filtering, scaling, and aggregation details are not saved. The temperature archive also lacks its retrieval timestamp and API response metadata.
 
 The illustrative AI exercise used one system, one reported response per language, and one evaluator. The prompts asked the system to avoid causal claims, so the rubric tests responses to explicit guidance. The response texts, model/version and evaluation-date metadata, criterion-level scoring justifications, and confirmation of which July 2026 value appeared in the original prompt are needed before the scores can be audited. One response per language by one evaluator cannot establish equal performance across languages.
 
@@ -224,4 +224,4 @@ AI tools supported brainstorming, language editing, translation checks, and the 
 
 ## Reproducibility note
 
-Run `python src/analysis_example.py` from the repository root to regenerate the daily temperature, monthly temperature, and NDVI scatter figures and print temperature summaries from the archived CSV files. This reruns the descriptive analysis but does not recreate the MODIS extraction, prove the recorded matching operation, or audit the AI scores. The repository is therefore partially reproducible. The Mendeley-compatible bibliography is supplied as `references.bib`.
+Run `python src/analysis_example.py` from the repository root to check the three same-date T2M values, regenerate the figures, and print temperature summaries. The script does not recreate the MODIS extraction or original ±10-day selection, or audit the AI scores. The repository is therefore partially reproducible. The Mendeley-compatible bibliography is supplied as `references.bib`.

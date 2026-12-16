@@ -20,7 +20,7 @@ This pilot documents a beginner-oriented workflow for describing an archived NAS
 - The highest monthly mean in each available year occurred in June: **38.44 °C in 2024**, **36.52 °C in 2025**, and **35.32 °C in 2026**. Monthly values and coverage counts are in the manuscript.
 - Daily maximum T2M exceeded **45 °C on 57 days**; daily mean T2M exceeded **40 °C on 14 days**. The 2026 counts use an incomplete year.
 - Five published Lahore studies provide historical and spatial context. They report changes in vegetation and built-up cover, LST rises across study periods, differences in park-to-buffer cooling by season/type, and associations between landscape configuration and LST. These LST findings are not directly comparable to the point/grid-cell T2M series.
-- The three reported NDVI summaries rise from **0.3074** to **0.3413** to **0.3742**, while their matched daily mean temperatures fall from **38.76 °C** to **31.10 °C** and then rise to **34.07 °C**. This three-pair result does not establish an association or cooling effect.
+- The three reported NDVI summaries rise from **0.3074** to **0.3413** to **0.3742**, while their same-date daily mean temperatures fall from **38.76 °C** to **31.10 °C** and then rise to **34.07 °C**. The three listed values match same-date NASA POWER T2M records; the original ±10-day selection is not recorded. This three-pair result does not establish an association or cooling effect.
 - The AI results report 8/8 for one response in each language form, scored by one evaluator; source responses and score notes are absent.
 
 The manuscript's gap statement is narrow: Lahore already has substantial LST, land-cover, urban heat, and park-cooling literature. This pilot contributes a documented recent point/grid-cell air-temperature workflow paired with three selected NDVI summaries and an illustrative multilingual explanation exercise. It remains partially reproducible.
@@ -82,16 +82,16 @@ Import [`references.bib`](references.bib) into Mendeley using **Add new → Impo
 
 ## Reproducibility
 
-The temperature summary and charts are reproducible from the included CSVs and script. The three matched NDVI rows can be viewed, but their pixel extraction and match-selection process are not fully encoded. The AI response text, model/version/run details, and criterion-level scoring notes are missing. The project is therefore **partially reproducible**. See [`REVIEW_AND_REVISION_PLAN.md`](REVIEW_AND_REVISION_PLAN.md) for remaining scientific and documentation priorities.
+The temperature summary and charts are reproducible from the included CSVs and script. A script check confirms that the three listed temperatures match same-date NASA POWER T2M records. Their NDVI extraction and original ±10-day selection process are not fully encoded. The AI response text, model/version/run details, and criterion-level scoring notes are missing. The project is therefore **partially reproducible**. See [`REVIEW_AND_REVISION_PLAN.md`](REVIEW_AND_REVISION_PLAN.md) for remaining scientific and documentation priorities.
 
 ## Citation
 
 ```bibtex
 @misc{ikram2026lahore,
-  title        = {A Pilot Workflow for Lahore Temperature--NDVI Data and an Illustrative Multilingual AI-Explanation Exercise},
+  title        = {A Reproducible Multilingual AI-Explanation Pilot},
   author       = {Ikram, Fatika},
   year         = {2026},
-  month        = {August},
+  month        = {December},
   howpublished = {GitHub repository},
   url          = {https://github.com/fatikaikram/lahore-ai-explanation-pilot},
   note         = {Exploratory pilot study}

@@ -31,6 +31,30 @@ def load_temperature():
     return temp.sort_values("date").reset_index(drop=True)
 
 
+def validate_ndvi_same_date(temp):
+    """Check recorded NDVI-pair temperatures against same-date T2M rows."""
+    path = DATA / "ndvi_matched.csv"
+    pairs = pd.read_csv(path, parse_dates=["date"])
+    required = {"date", "matched_avg_temp_c"}
+    missing = required.difference(pairs.columns)
+    if missing:
+        raise ValueError(f"Missing required NDVI columns: {sorted(missing)}")
+    if pairs["date"].duplicated().any():
+        raise ValueError("NDVI pair file contains duplicate dates.")
+
+    checked = pairs.merge(
+        temp[["date", "T2M"]], on="date", how="left", validate="one_to_one"
+    )
+    if checked["T2M"].isna().any():
+        dates = checked.loc[checked["T2M"].isna(), "date"].dt.strftime("%Y-%m-%d").tolist()
+        raise ValueError(f"No same-date T2M record for NDVI dates: {dates}")
+    agrees = checked["matched_avg_temp_c"].round(2).eq(checked["T2M"].round(2))
+    if not agrees.all():
+        mismatches = checked.loc[~agrees, ["date", "matched_avg_temp_c", "T2M"]]
+        raise ValueError("Same-date T2M values disagree:\n" + mismatches.to_string(index=False))
+    print(f"Same-date NDVI/T2M value check: {int(agrees.sum())}/{len(agrees)} values agree.")
+
+
 def save_daily_temperature(temp):
     fig, ax = plt.subplots(figsize=(12, 4.8))
     ax.plot(temp["date"], temp["T2M"], color="#176B87", linewidth=0.8)
@@ -106,12 +130,12 @@ def save_ndvi_scatter():
             textcoords="offset points", xytext=(6, 5), fontsize=9,
         )
     ax.set_xlabel("Reported mean NDVI")
-    ax.set_ylabel("Paired daily mean T2M (°C)")
+    ax.set_ylabel("Same-date daily mean T2M (°C)")
     ax.set_title("Three selected NDVI–temperature pairs")
     ax.grid(True, alpha=0.25)
     ax.text(
         0.01, 0.02,
-        "n = 3; exact temperature dates unverified; descriptive only",
+        "same-date values checked; descriptive only",
         transform=ax.transAxes, fontsize=8, color="#444444",
     )
     fig.tight_layout()
@@ -123,6 +147,7 @@ def save_ndvi_scatter():
 
 def main():
     temp = load_temperature()
+    validate_ndvi_same_date(temp)
     print(f"Temperature rows: {len(temp)}; dates: {temp['date'].min().date()} to {temp['date'].max().date()}")
     print("Missing values:")
     print(temp.isna().sum().to_string())
