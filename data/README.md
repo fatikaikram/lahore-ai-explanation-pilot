@@ -1,44 +1,41 @@
-# Data Directory
+# Data directory
 
-## Files
+## Included files
 
-| File                      | Description                                                                 |
-|---------------------------|-----------------------------------------------------------------------------|
-| `ndvi_matched.csv`        | The three matched NDVI–temperature observations used in the pilot.          |
-| `temperature_cleaned.csv` | Archived cleaned NASA POWER daily temperature series (955 rows).   |
+| File | Description |
+|---|---|
+| `temperature_cleaned.csv` | Archived cleaned daily NASA POWER temperature series, 955 rows. |
+| `ndvi_matched.csv` | Three reported NDVI summaries and their recorded matched daily mean temperatures. |
 
-## How the data were obtained
+## NASA POWER temperature series
 
-### Temperature (NASA POWER)
+The archived series covers 1 January 2024 through 12 August 2026. The request script uses the NASA POWER daily point endpoint and the following parameters:
 
-- Source: NASA POWER Data Access Viewer / API  
-- Parameters: T2M, T2M_MAX, T2M_MIN  
-- Location: approximate Lahore centroid (within the study bounding box)  
-- Period: 1 January 2024 – 12 August 2026  
-- Access: https://power.larc.nasa.gov/
+- Coordinates: 31.50° N, 74.35° E (representative point within the study boundary).
+- Parameters: T2M, T2M_MAX, and T2M_MIN, reported in °C.
+- Requested period: 20240101–20260812.
+- Community: `RE` (Renewable Energy).
+- Cleaning: replace the NASA missing flag −999, remove rows with missing values, sort by date, and construct `date`, `year`, `month`, and `day` fields.
+- Archived coverage: 955 daily rows, with no missing values in the stored columns.
 
-### NDVI (MODIS)
+NASA POWER meteorological data are based on MERRA-2, with GEOS-IT used for recent near-real-time extension. NASA describes the meteorological grid as 0.5° latitude by 0.625° longitude and the POWER time convention as solar local time. See the [daily API documentation](https://power.larc.nasa.gov/docs/services/api/temporal/daily/) and [meteorological source/validation page](https://power.larc.nasa.gov/docs/methodology/data/sources_meteorology/).
 
-- Product: MODIS Vegetation Indices 16-Day 500 m (MODIS-13A1-061)  
-- Access: Microsoft Planetary Computer  
-- Statistic: mean NDVI inside the study bounding box  
-- Selected dates: 25 Jun 2024, 26 Jun 2025, 12 Jul 2026  
+The exact retrieval timestamp and original JSON response for this archived CSV are not recorded. Re-running `src/fetch_nasa_power.py` retrieves fresh data and overwrites the CSV. Record the retrieval date, request URL/parameters, and a checksum before replacing the archive.
 
-### Study Boundary
+## MODIS NDVI summaries
 
-Approximate bounding box used for NDVI extraction:
+The project identifies MODIS/Terra Vegetation Indices MOD13A1 Version 6.1, accessed through Microsoft Planetary Computer. The standard product is a 16-day composite at 500-m resolution; the product's NDVI band has scale factor 0.0001. The pilot reports mean NDVI inside the bounding box:
 
-- Longitude: 74.20° E – 74.55° E  
-- Latitude:  31.35° N – 31.65° N  
+- 25 June 2024: 0.3074
+- 26 June 2025: 0.3413
+- 12 July 2026: 0.3742
 
-## Matching Rule
+Study bounding box: 74.20°–74.55° E and 31.35°–31.65° N.
 
-The protocol specifies the nearest NASA POWER daily average temperature record within a **±10-day** tolerance of each NDVI date. In the archived matched CSV, the listed dates coincide with the NDVI dates. The exact search/tie-breaking procedure and per-row match offsets should be recorded in a future reproducible extraction/analysis script.
+The repository does not preserve the exact collection item/granule IDs, product composite dates, source asset, scale operation, fill-value handling, quality-screening rule, valid-pixel counts, geometry/CRS operation, or extraction code. The three values cannot be recreated from this repository alone. Product documentation describes the standard MOD13A1 product; it does not confirm which processing steps were used in these particular summaries. Official product page: [NASA Earthdata MOD13A1 V061](https://www.earthdata.nasa.gov/data/catalog/lpcloud-mod13a1-061).
 
-## Reproducibility and Important Notes
+## Matching and interpretation
 
-- The three matched rows are the only observations used for the NDVI–temperature comparison.
-- The repository does not yet include the MODIS extraction code, exact item/band identifiers, pixel quality screening, scale/offset handling, or valid-pixel counts. The NDVI values therefore cannot yet be independently reproduced from the repository.
-- No correlation, regression, or causal inference is performed or claimed.
-- `temperature_cleaned.csv` is an archived snapshot. Re-running the fetch script retrieves a fresh version; record the retrieval date and version/provenance before comparing results.
-- 2026 temperature data are incomplete (year-to-date through 12 August 2026).
+The protocol specifies the nearest NASA POWER daily T2M record within ±10 days of each NDVI summary date. The stored table reports temperature dates equal to the three NDVI dates, so the recorded offsets are zero days. The exact search and tie-breaking implementation is not included; the script plots the archived rows rather than reconstructing their selection.
+
+There are only three pairs. No correlation, regression, p-value, causal claim, or city-wide vegetation trend is supported. NASA POWER T2M is gridded air temperature, not MODIS land-surface temperature. The representative temperature point is not a spatial mean over the vegetation boundary.

@@ -1,160 +1,101 @@
-# A Pilot Workflow for Lahore Temperature–NDVI Data and Multilingual AI Explanations
+# Lahore temperature–NDVI and multilingual AI-explanation pilot
 
-**Recent Lahore Temperature and Vegetation Data**  
-*Exploratory Pilot Study*  
+**Recent Lahore Temperature and Vegetation Data**
+
+*Exploratory pilot study*
 Prepared by Fatika Ikram — 25 August 2026
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
 [![Reproducibility](https://img.shields.io/badge/Reproducibility-Partial-orange.svg)](#reproducibility)
 
-## Study Focus
+## Study focus
 
-An exploratory Python workflow using **NASA POWER** temperature data and three selected **MODIS NDVI** summaries, accompanied by an illustrative AI-explanation exercise in **English**, **Urdu**, and **Roman Urdu**. The repository does not yet include the MODIS extraction workflow or verbatim AI responses, so the full study is not independently reproducible.
+This pilot documents a beginner-oriented workflow for describing an archived NASA POWER daily 2-m air-temperature series, three selected MODIS NDVI summaries, and one reported AI explanation in each of English, Urdu, and Roman Urdu. It is not a causal estimate of vegetation cooling. The temperature analysis and figures can be rerun; the MODIS extraction workflow and verbatim AI records are not included, so full reproduction is not yet possible.
 
-## Abstract
+## Main descriptive findings
 
-Urban heat is an important environmental concern in rapidly growing cities such as Lahore, where changes in built-up land and vegetation may influence surface heating. This exploratory pilot developed a reproducible Python workflow that combined recent Lahore temperature data with satellite-derived vegetation observations and a multilingual AI-explanation evaluation.
+- The temperature CSV contains **955 daily rows** from **1 January 2024 to 12 August 2026** with no missing values in its seven stored columns.
+- Monthly mean T2M was highest in June in each year: **38.44 °C in 2024**, **36.52 °C in 2025**, and **35.32 °C in 2026**.
+- The 2026 series contains 224 days and is incomplete. The annual 2026 mean is not comparable to a complete-year mean.
+- Three reported NDVI values rose from **0.3074** to **0.3413** to **0.3742**, while matched daily mean temperature fell from **38.76 °C** to **31.10 °C** and then rose to **34.07 °C**.
+- These three pairs do not establish an association or cooling effect. The AI results report 8/8 for one response in each language form, scored by one evaluator; source responses and score notes are absent.
 
-- Daily temperature data from NASA POWER were analyzed from **1 January 2024 through 12 August 2026**.
-- Three MODIS NDVI observations were extracted for a defined Lahore-area study boundary and matched with nearby temperature observations.
-- NDVI increased across the three selected observations (0.3074 → 0.3413 → 0.3742), while matched temperature first decreased and then increased.
-- The three observations did **not** show a consistent relationship between higher NDVI and lower temperature.
-- The same evidence was presented to Claude in English, Urdu, and Roman Urdu. The manuscript reports one response per language, each scored **8/8** by one evaluator using a four-criterion rubric. This is an illustrative result, not an estimate of general model accuracy or language parity; the original responses are not currently included in the repository.
+The manuscript's gap statement is narrow: Lahore already has substantial LST, land-cover, urban heat, and park-cooling literature. This pilot's scope is a documented recent point/grid-cell air-temperature workflow paired with three selected NDVI summaries and an illustrative multilingual explanation exercise.
 
-The study demonstrates a transparent and reproducible pilot framework but does **not** provide a causal estimate of vegetation cooling.
+## Figures
 
-## Research Question
+Run `python src/analysis_example.py` to regenerate these figures from the archived CSV files:
 
-> How can a reproducible Python workflow combine recent Lahore temperature data and satellite-derived NDVI, and how accurately and cautiously can an AI system explain the resulting heat–vegetation patterns in English, Urdu, and Roman Urdu?
+- `figures/daily_temperature_2024_2026.png` — daily mean temperature; 2026 ends on 12 August.
+- `figures/monthly_mean_temperature_2024_2026.png` — monthly means; August 2026 uses 12 days.
+- `figures/ndvi_temperature_scatter.png` — the three selected NDVI–temperature pairs, labeled by year and month.
 
-## Key Results (Matched Observations)
+## Repository structure
 
-| Date          | Mean NDVI | Matched Avg Temperature |
-|---------------|-----------|-------------------------|
-| 25 June 2024  | 0.3074    | 38.76 °C                |
-| 26 June 2025  | 0.3413    | 31.10 °C                |
-| 12 July 2026  | 0.3742    | 34.07 °C                |
-
-**Takeaway:** NDVI rose steadily while temperature did not show a consistent inverse relationship. With only three observations from different months, no correlation or causation can be claimed.
-
-## Multilingual AI Evaluation
-
-| Language    | Accuracy | Caution | Clarity | Consistency | **Total** |
-|-------------|----------|---------|---------|-------------|-----------|
-| English     | 2/2      | 2/2     | 2/2     | 2/2         | **8/8**   |
-| Urdu        | 2/2      | 2/2     | 2/2     | 2/2         | **8/8**   |
-| Roman Urdu  | 2/2      | 2/2     | 2/2     | 2/2         | **8/8**   |
-
-All responses correctly described the pattern, avoided unsupported causal claims, and noted the limitation of three observations.
-
-## Repository Structure
-
-```
+```text
 lahore-ai-explanation-pilot/
-├── README.md                 # This file
-├── LICENSE                   # MIT License
-├── manuscript.md             # Exploratory manuscript in Markdown
-├── REVIEW_AND_REVISION_PLAN.md # Reproducibility gaps and follow-up priorities
+├── README.md
+├── manuscript.md
+├── references.bib                  # BibTeX import file for Mendeley
+├── REVIEW_AND_REVISION_PLAN.md
 ├── data/
-│   ├── README.md             # Data sources and access notes
-│   ├── temperature_cleaned.csv   # Archived cleaned NASA POWER daily series (955 rows)
-│   └── ndvi_matched.csv          # The three matched NDVI-temperature rows
-├── notebooks/
-│   └── README.md             # Notes; analysis notebook is not included
+│   ├── README.md
+│   ├── temperature_cleaned.csv
+│   └── ndvi_matched.csv
+├── docs/
+│   ├── literature_review_sources.md # Sources and claims supporting revisions
+│   ├── protocol_v2.md
+│   ├── prompts.md
+│   └── scoring_rubric.md
 ├── figures/
 │   ├── daily_temperature_2024_2026.png
+│   ├── monthly_mean_temperature_2024_2026.png
 │   └── ndvi_temperature_scatter.png
-├── docs/
-│   ├── protocol_v2.md        # Detailed analysis protocol
-│   ├── scoring_rubric.md     # AI evaluation rubric
-│   └── prompts.md            # English / Urdu / Roman Urdu prompts
-├── src/
-│   ├── analysis_example.py   # Reproducible analysis / chart generation
-│   └── fetch_nasa_power.py   # Helper script to download NASA POWER data
-└── AI_USE_DISCLOSURE.md
+└── src/
+    ├── analysis_example.py
+    └── fetch_nasa_power.py
 ```
 
-## Quick Start
+## Run the analysis
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/<your-username>/lahore-ai-explanation-pilot.git
-cd lahore-ai-explanation-pilot
-```
-
-### 2. Set up environment
+Requires Python 3.10+ and `pandas` and `matplotlib`:
 
 ```bash
 python -m venv .venv
 source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install pandas matplotlib requests
-```
-
-### 3. Run the included analysis
-
-```bash
 python src/analysis_example.py
 ```
 
-This regenerates the temperature time-series and three-point scatter plot from the included CSV files. It does not recreate the MODIS extraction or AI-response scoring.
+The analysis script prints annual and monthly summaries and creates the three figures. `python src/fetch_nasa_power.py` optionally requests a fresh NASA POWER series; it replaces the archived CSV, so preserve a copy and record request/retrieval metadata before using fresh values.
 
-### 4. Re-download temperature data (optional)
+## Data sources and scope
 
-```bash
-python src/fetch_nasa_power.py
-```
+Temperature comes from NASA POWER for 31.50° N, 74.35° E, within the approximate study region (74.20–74.55° E, 31.35–31.65° N). NASA POWER T2M is 2-m air temperature from a coarse gridded meteorological product. MOD13A1 Version 6.1 is a 16-day, 500-m NDVI product, but exact product item IDs, quality screening, scale handling, valid pixel counts, and extraction code for the three values are not preserved. See [`data/README.md`](data/README.md) and [`docs/literature_review_sources.md`](docs/literature_review_sources.md).
 
-## Data Sources
+## Mendeley references
 
-| Dataset              | Source                          | Link / Access                                      |
-|----------------------|---------------------------------|----------------------------------------------------|
-| Daily temperature    | NASA POWER                      | https://power.larc.nasa.gov/                       |
-| NDVI (MODIS)         | Microsoft Planetary Computer    | MODIS-13A1-061                                     |
-| Study boundary       | Custom bounding box             | ~74.20–74.55°E, 31.35–31.65°N                      |
+Import [`references.bib`](references.bib) into Mendeley using **Add new → Import library** (or drag the `.bib` file into the Mendeley Reference Manager). The file includes the Lahore studies cited in the manuscript, the MODIS product, NASA POWER documentation, and the pilot record. Check imported metadata against the DOI before journal submission.
 
-## Reproducibility and Limitations
+## Reproducibility
 
-The temperature CSV and analysis script are included. The MODIS extraction procedure, exact product item/band and QA handling, original AI responses, and scoring justifications are not included yet. The project is therefore **partially reproducible**; see [the revision plan](REVIEW_AND_REVISION_PLAN.md) for the missing materials and recommended next steps.
-
-## Limitations (Summary)
-
-- Only **three** matched NDVI–temperature observations.
-- Observations span different months (June / July).
-- Different spatial/temporal resolutions between NASA POWER and MODIS.
-- Single bounding box; no neighborhood-level or land-cover stratification.
-- 2026 temperature data are year-to-date only (through 12 Aug 2026).
-- AI evaluation used one system (Claude), one prompt design, and one evaluator.
+The temperature summary and charts are reproducible from the included CSVs and script. The three matched NDVI rows can be viewed, but their pixel extraction and match-selection process are not fully encoded. The AI response text, model/version/run details, and criterion-level scoring notes are missing. The project is therefore **partially reproducible**. See [`REVIEW_AND_REVISION_PLAN.md`](REVIEW_AND_REVISION_PLAN.md) for remaining scientific and documentation priorities.
 
 ## Citation
 
-If you use or build upon this pilot, please cite:
-
 ```bibtex
 @misc{ikram2026lahore,
-  title        = {A Reproducible Multilingual AI-Explanation Pilot: Recent Lahore Temperature and Vegetation Data},
+  title        = {A Pilot Workflow for Lahore Temperature--NDVI Data and an Illustrative Multilingual AI-Explanation Exercise},
   author       = {Ikram, Fatika},
   year         = {2026},
   month        = {August},
   howpublished = {GitHub repository},
+  url          = {https://github.com/fatikaikram/lahore-ai-explanation-pilot},
   note         = {Exploratory pilot study}
 }
 ```
 
-## License
+## License and AI-use disclosure
 
-This project is released under the [MIT License](LICENSE).  
-Data from NASA POWER and MODIS remain subject to their respective terms of use.
-
-## AI-Use Disclosure
-
-AI tools were used to support brainstorming, language editing, translation checks, and the evaluation experiment described in the manuscript. The researcher selected the research question, collected and checked the data, ran the Python workflow, interpreted the results, recorded limitations, and reviewed the final wording. AI-generated text was not treated as independent evidence, and original AI responses were preserved before scoring.
-
-## Contact & Contributions
-
-This is an exploratory pilot intended to be transparent and extensible. Pull requests that improve reproducibility, add more observations, refine the spatial analysis, or expand the multilingual evaluation are welcome.
-
----
-
-*Prepared as a beginner-friendly, fully documented research pilot.*
+The repository is released under the [MIT License](LICENSE). NASA POWER and MODIS data remain subject to their respective terms. AI tools supported brainstorming, language editing, translation checks, and the reported explanation exercise. The researcher selected the question, checked the archived data, ran the analysis, and reviewed the interpretation.
