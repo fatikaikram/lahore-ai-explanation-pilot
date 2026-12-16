@@ -73,11 +73,11 @@ The companion request script uses the NASA POWER daily point endpoint, the Renew
 
 NDVI is a spectral index related to vegetation greenness. The standard MODIS/Terra MOD13A1 Version 6.1 product is a 16-day composite at 500-m spatial resolution; its product documentation specifies an NDVI scale factor of 0.0001 [6]. The repository reports three area-mean values inside the study box: 0.3074 on 25 June 2024, 0.3413 on 26 June 2025, and 0.3742 on 12 July 2026.
 
-These are the dates and values recorded in `data/ndvi_matched.csv`. The repository does not preserve the source granule/item IDs, exact composite dates, pixel mask, QA rules, scale-factor operation, valid-pixel counts, or spatial aggregation code. Therefore, the values are reported as supplied by the pilot dataset; the MODIS extraction is not independently reproducible from the repository. The general MOD13A1 product specifications do not establish which processing steps were applied to these three values.
+These dates and values are recorded in `data/ndvi_matched.csv`. The protocol calls these selected dates but does not say whether they are MODIS composite dates or dates used to select satellite products. The repository does not preserve source granule/item IDs or exact composite dates, so the recorded dates should be understood as NDVI selection/summary dates, not verified composite dates. It also lacks the pixel mask, QA rules, scale-factor operation, valid-pixel counts, and spatial aggregation code. The MODIS extraction is therefore not independently reproducible from the repository.
 
 ### 3.4 Pairing and descriptive analysis
 
-The project protocol specifies selecting the nearest daily T2M value within ±10 days of each NDVI date. The CSV records temperatures of 38.76 °C, 31.10 °C, and 34.07 °C alongside the three listed NDVI dates, but it has no separate temperature-date or match-offset field. Exact date matching therefore cannot be independently confirmed. The end-to-end selection logic is not implemented in the script, so the plotted comparison uses the pairs as recorded in the archived CSV.
+The project protocol specifies selecting the nearest daily T2M value within ±10 days of each recorded NDVI date. The CSV records temperatures of 38.76 °C, 31.10 °C, and 34.07 °C alongside the NDVI dates, but has no separate temperature-date or match-offset field. The exact daily observations paired with the NDVI values therefore cannot be independently confirmed. In any case, a single daily T2M value does not represent temperature across the full 16-day MODIS composite period. The end-to-end selection logic is not implemented in the script, so the plotted comparison uses the pairs as recorded in the archived CSV.
 
 The Python script loads the archived CSVs, checks required fields and missing values, prints annual and monthly summaries, and generates a daily series plot, a monthly-mean plot, and a three-point scatter plot. Monthly means are arithmetic means of the available daily T2M records. The script does not fit a regression or calculate a correlation or p-value. It reports sample standard deviations (pandas `ddof=1`) and uses pandas' default linear interpolation for percentiles. The sample size of three, non-identical dates, and differing months do not support inferential analysis.
 
@@ -157,17 +157,17 @@ The reported mean NDVI values increased at each selected date: by 0.0339 from Ju
 
 Their paired daily mean temperatures did not move in one direction. T2M fell by 7.66 °C from the first pair to the second, then rose by 2.97 °C in the third pair. The 2026 paired value was 4.69 °C below the 2024 value. The recorded daily observations also sit in a broader seasonal context: June mean T2M was 38.44 °C in 2024 and 36.52 °C in 2025, while July mean T2M was 34.10 °C in 2026. The 2025 recorded daily value of 31.10 °C is below that month's mean; a single daily observation should not be read as a monthly estimate.
 
-| NDVI summary date | Mean NDVI | Paired daily mean T2M recorded in CSV | Month |
+| NDVI date recorded in CSV | Mean NDVI | Daily mean T2M recorded in CSV | Month |
 |---|---:|---:|---|
 | 25 June 2024 | 0.3074 | 38.76 °C | June |
 | 26 June 2025 | 0.3413 | 31.10 °C | June |
 | 12 July 2026 | 0.3742 | 34.07 °C | July |
 
-**Table 5.** Three selected NDVI summaries and the paired NASA POWER daily mean temperatures recorded in the repository. The CSV does not contain separate temperature dates.
+**Table 5.** Three NDVI summaries and daily mean T2M values recorded in the repository. The NDVI dates are not verified MODIS composite dates, and the CSV does not contain separate temperature dates.
 
 ![Three selected NDVI and temperature observations](figures/ndvi_temperature_scatter.png)
 
-**Figure 3.** Three reported NDVI–T2M pairs as recorded in the CSV. Labels include the year and month; exact temperature-date matches cannot be checked from the archived fields. The points are descriptive and do not support a statistical association estimate.
+**Figure 3.** Three reported NDVI–T2M pairs as recorded in the CSV. Labels show the recorded NDVI dates, not verified MODIS composite dates; exact temperature-date matches cannot be checked from the archived fields. The points are descriptive and do not support a statistical association estimate.
 
 The selected values do not show a consistent inverse pairing. This does not establish that vegetation has no cooling effect. A three-point comparison cannot separate vegetation from seasonal timing, weather, land cover, or other conditions. It also compares an area-mean satellite index with a gridded air-temperature estimate at a representative point.
 
@@ -195,7 +195,7 @@ The pilot’s contribution is methodological and communicative. It combines an i
 
 ## 6. Limitations and next steps
 
-The environmental comparison contains only three reported NDVI pairs. The archived CSV has no separate temperature-date field, so exact date matching cannot be verified. The selected dates are not a balanced seasonal sample, and the temperature and vegetation variables differ in scale and measurement. The area boundary does not separate parks, residential land, roads, or other cover types. The exact MODIS assets, QA filtering, scale handling, and aggregation procedure are not preserved. The temperature archive also lacks its original retrieval timestamp and API response metadata.
+The environmental comparison contains only three reported NDVI pairs. The archived CSV has no separate temperature-date field, and the recorded NDVI dates are not confirmed composite dates. A single daily T2M value does not represent the full 16-day MODIS composite period. The selected dates are not a balanced seasonal sample, and the temperature and vegetation variables differ in scale and measurement. The area boundary does not separate parks, residential land, roads, or other cover types. The exact MODIS assets, QA filtering, scale handling, and aggregation procedure are not preserved. The temperature archive also lacks its original retrieval timestamp and API response metadata.
 
 The illustrative AI exercise used one system, one reported response per language, and one evaluator. The prompts asked the system to avoid causal claims, so the rubric tests responses to explicit guidance. The response texts, model/version and evaluation-date metadata, criterion-level scoring justifications, and confirmation of which July 2026 value appeared in the original prompt are needed before the scores can be audited. One response per language by one evaluator cannot establish equal performance across languages.
 
