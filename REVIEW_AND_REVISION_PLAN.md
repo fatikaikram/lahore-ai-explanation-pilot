@@ -5,8 +5,8 @@ The manuscript is framed as an exploratory workflow and an illustrative AI-expla
 ## Changes applied in this revision
 
 - Expanded the literature review with five verified Lahore studies and a bounded gap statement. The manuscript acknowledges existing Lahore LST/land-cover/park research and describes only a narrow workflow and communication gap.
-- Added descriptive annual, same-month-window, monthly, and extreme-value summaries from the archived NASA POWER CSV, with dates and observation counts. The incomplete 2026 coverage is identified explicitly.
-- Added a monthly mean temperature figure and improved titles, labels, month annotations, and captions for all three figures.
+- Expanded findings from all 955 temperature records: overall distribution and percentiles, annual summaries, January–July comparisons, a 12-month/year comparison with day counts, full-period and annual threshold frequencies, and dated extrema. Added detailed numeric synthesis of five published Lahore studies. The incomplete 2026 coverage and non-comparability of LST and T2M are stated explicitly.
+- Added a monthly mean temperature figure and improved titles, labels, month annotations, and captions for all three figures. Expanded `src/analysis_example.py` to print the additional descriptive statistics.
 - Expanded data and method details: NASA POWER endpoint, request parameters, representative coordinates, field definitions, units, time and grid conventions, cleaning steps, MODIS product specifications, and documented provenance gaps.
 - Replaced abbreviated references with complete citations and DOI links. Added `references.bib` for Mendeley import and `docs/literature_review_sources.md` to record the sources and claims used.
 - Updated the README and data guide to describe the revised figures, results, limitations, and import steps.

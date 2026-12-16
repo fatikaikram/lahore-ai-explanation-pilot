@@ -126,11 +126,41 @@ def main():
     print(f"Temperature rows: {len(temp)}; dates: {temp['date'].min().date()} to {temp['date'].max().date()}")
     print("Missing values:")
     print(temp.isna().sum().to_string())
+    print("\nOverall T2M distribution:")
+    print(temp["T2M"].agg(["count", "mean", "median", "std", "min", "max"]).round(2).to_string())
+    print("T2M 5th and 95th percentiles:")
+    print(temp["T2M"].quantile([0.05, 0.95]).round(2).to_string())
     print("\nAnnual T2M summary (2026 is partial):")
-    print(temp.groupby(temp["date"].dt.year)["T2M"].agg(["count", "mean", "min", "max"]).round(2).to_string())
+    by_year = temp.groupby(temp["date"].dt.year).agg(
+        days=("T2M", "size"), mean_t2m=("T2M", "mean"),
+        median_t2m=("T2M", "median"), sd_t2m=("T2M", "std"),
+        max_daily_mean=("T2M", "max"), min_daily_mean=("T2M", "min"),
+        mean_above_35=("T2M", lambda values: int((values > 35).sum())),
+        mean_above_40=("T2M", lambda values: int((values > 40).sum())),
+        max_above_45=("T2M_MAX", lambda values: int((values > 45).sum())),
+    )
+    print(by_year.round(2).to_string())
+    full_thresholds = {
+        "days": len(temp),
+        "T2M > 35 °C": int((temp["T2M"] > 35).sum()),
+        "T2M > 40 °C": int((temp["T2M"] > 40).sum()),
+        "T2M_MAX > 45 °C": int((temp["T2M_MAX"] > 45).sum()),
+    }
+    print("\nThreshold counts (full archive):")
+    print(full_thresholds)
+    jan_jul = temp[temp["date"].dt.month <= 7].groupby(temp["date"].dt.year).agg(
+        days=("T2M", "size"), mean_t2m=("T2M", "mean")
+    )
+    print("\nJanuary–July comparison (2026 is partial-year overall):")
+    print(jan_jul.round(2).to_string())
     print("\nMonthly T2M means and day counts:")
     summary = temp.assign(year=temp["date"].dt.year, month=temp["date"].dt.month).groupby(["year", "month"]).agg(days=("T2M", "size"), mean_t2m=("T2M", "mean"))
     print(summary.round(2).to_string())
+    print("\nArchived extrema:")
+    for column, mode in [("T2M", "max"), ("T2M", "min"), ("T2M_MAX", "max"), ("T2M_MIN", "min")]:
+        index = temp[column].idxmax() if mode == "max" else temp[column].idxmin()
+        row = temp.loc[index]
+        print(f"{mode} {column}: {row[column]:.2f} °C on {row['date'].date()}")
     save_daily_temperature(temp)
     save_monthly_temperature(temp)
     save_ndvi_scatter()

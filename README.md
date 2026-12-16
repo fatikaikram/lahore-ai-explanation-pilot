@@ -3,7 +3,7 @@
 **Recent Lahore Temperature and Vegetation Data**
 
 *Exploratory pilot study*
-Prepared by Fatika Ikram — 25 August 2026
+Prepared by Fatika Ikram — 16 December 2026
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -15,13 +15,15 @@ This pilot documents a beginner-oriented workflow for describing an archived NAS
 
 ## Main descriptive findings
 
-- The temperature CSV contains **955 daily rows** from **1 January 2024 to 12 August 2026** with no missing values in its seven stored columns.
-- Monthly mean T2M was highest in June in each year: **38.44 °C in 2024**, **36.52 °C in 2025**, and **35.32 °C in 2026**.
-- The 2026 series contains 224 days and is incomplete. The annual 2026 mean is not comparable to a complete-year mean.
-- Three reported NDVI values rose from **0.3074** to **0.3413** to **0.3742**, while matched daily mean temperature fell from **38.76 °C** to **31.10 °C** and then rose to **34.07 °C**.
-- These three pairs do not establish an association or cooling effect. The AI results report 8/8 for one response in each language form, scored by one evaluator; source responses and score notes are absent.
+- The temperature CSV contains **955 daily rows** from **1 January 2024 to 12 August 2026**, with no missing values in its seven stored columns.
+- Across the full archive, daily mean T2M averaged **25.42 °C** (median **26.83 °C**, SD **8.42 °C**), with a range from **7.68 °C** to **41.48 °C**.
+- The highest monthly mean in each available year occurred in June: **38.44 °C in 2024**, **36.52 °C in 2025**, and **35.32 °C in 2026**. Monthly values and coverage counts are in the manuscript.
+- Daily maximum T2M exceeded **45 °C on 57 days**; daily mean T2M exceeded **40 °C on 14 days**. The 2026 counts use an incomplete year.
+- Five published Lahore studies provide historical and spatial context. They report changes in vegetation and built-up cover, LST rises across study periods, differences in park-to-buffer cooling by season/type, and associations between landscape configuration and LST. These LST findings are not directly comparable to the point/grid-cell T2M series.
+- The three reported NDVI summaries rise from **0.3074** to **0.3413** to **0.3742**, while their matched daily mean temperatures fall from **38.76 °C** to **31.10 °C** and then rise to **34.07 °C**. This three-pair result does not establish an association or cooling effect.
+- The AI results report 8/8 for one response in each language form, scored by one evaluator; source responses and score notes are absent.
 
-The manuscript's gap statement is narrow: Lahore already has substantial LST, land-cover, urban heat, and park-cooling literature. This pilot's scope is a documented recent point/grid-cell air-temperature workflow paired with three selected NDVI summaries and an illustrative multilingual explanation exercise.
+The manuscript's gap statement is narrow: Lahore already has substantial LST, land-cover, urban heat, and park-cooling literature. This pilot contributes a documented recent point/grid-cell air-temperature workflow paired with three selected NDVI summaries and an illustrative multilingual explanation exercise. It remains partially reproducible.
 
 ## Figures
 
@@ -68,7 +70,7 @@ pip install pandas matplotlib requests
 python src/analysis_example.py
 ```
 
-The analysis script prints annual and monthly summaries and creates the three figures. `python src/fetch_nasa_power.py` optionally requests a fresh NASA POWER series; it replaces the archived CSV, so preserve a copy and record request/retrieval metadata before using fresh values.
+The analysis script prints overall, annual, monthly, threshold, and extreme-value summaries and creates the three figures. `python src/fetch_nasa_power.py` optionally requests a fresh NASA POWER series; it replaces the archived CSV, so preserve a copy and record request/retrieval metadata before using fresh values.
 
 ## Data sources and scope
 

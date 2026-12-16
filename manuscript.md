@@ -5,13 +5,13 @@
 Exploratory pilot study
 
 Prepared by Fatika Ikram  
-25 August 2026
+16 December 2026
 
 ---
 
 ## Abstract
 
-This exploratory pilot documents a beginner-oriented workflow for inspecting a recent NASA POWER 2-m air-temperature series for a Lahore-area point, describing three selected MODIS Normalized Difference Vegetation Index (NDVI) summaries, and testing one AI-generated explanation in each of English, Urdu, and Roman Urdu. The archived daily temperature file contains 955 records from 1 January 2024 through 12 August 2026. Monthly means show the expected seasonal cycle, with the highest monthly mean in June in each available year. The June mean was 38.44 °C in 2024, 36.52 °C in 2025, and 35.32 °C in 2026. The 2026 record is partial and the short series is descriptive, not a climate-trend analysis. The three reported NDVI summaries rose from 0.3074 to 0.3413 to 0.3742; the corresponding matched daily mean temperatures were 38.76 °C, 31.10 °C, and 34.07 °C. These three differently timed pairs do not establish an association or vegetation-cooling effect. One response per language reportedly received 8/8 on a four-criterion rubric, but response text and criterion-level scoring records are not included. The repository supports rerunning temperature summaries and figures; missing MODIS extraction details and AI records make the full pilot only partially reproducible.
+This exploratory pilot documents a beginner-oriented workflow for inspecting a recent NASA POWER 2-m air-temperature series for a Lahore-area point, describing three selected MODIS Normalized Difference Vegetation Index (NDVI) summaries, and testing one AI-generated explanation in each of English, Urdu, and Roman Urdu. The archived daily temperature file contains 955 records from 1 January 2024 through 12 August 2026. Across the archive, daily mean T2M averaged 25.42 °C (median 26.83 °C; SD 8.42 °C), with a range of 7.68–41.48 °C. Monthly means show a seasonal cycle, with June highest in each year: 38.44 °C in 2024, 36.52 °C in 2025, and 35.32 °C in 2026. Daily T2M_MAX exceeded 45 °C on 57 days. The 2026 record is partial and the short series is descriptive, not a climate-trend analysis. The three reported NDVI summaries rose from 0.3074 to 0.3413 to 0.3742; matched daily mean temperatures fell from 38.76 °C to 31.10 °C and then rose to 34.07 °C. These three differently timed pairs do not establish an association or vegetation-cooling effect. Five Lahore-focused remote-sensing studies provide broader evidence of land-cover change, warming LST, park-to-buffer differences, and landscape-pattern associations, but their LST results are not directly comparable to this point/grid-cell air-temperature series. One response per language reportedly received 8/8 on a four-criterion rubric, but response text and criterion-level scoring records are not included. The repository supports rerunning temperature summaries and figures; missing MODIS extraction details and AI records make the full pilot only partially reproducible.
 
 **Keywords:** Lahore; 2-m air temperature; land-surface temperature; NDVI; NASA POWER; MODIS; reproducibility; multilingual AI evaluation
 
@@ -27,11 +27,23 @@ The project is a pilot workflow, not a new estimate of city-wide vegetation cool
 
 ## 2. Related Lahore research and the specific gap
 
-Lahore’s land-cover and heat research has used multiple study designs. Farid et al. analyzed Landsat TM/OLI imagery for 1990, 2000, 2010, and 2020. They reported a decrease in vegetation cover from 60.5% to 47.7%, a 23.52% increase in built-up land, and a rise in surface urban heat-island intensity from 1.72 °C to 2.41 °C [1]. Their results describe spatially mapped surface conditions over three decades.
+Lahore’s heat literature uses several complementary spatial designs. Farid et al. classified Landsat TM/OLI imagery for 1990, 2000, 2010, and 2020. Their results show vegetation cover falling from 60.5% to 47.7%, while built-up cover rose from 22.9% to 46.4%. Mean LST increased from 21.42 °C to 23.05 °C, and the urban–rural surface-temperature difference increased from 1.72 °C to 2.41 °C [1].
 
-Hanif et al. compared 15 parks using Landsat-8 observations from June and November 2018. Their radiative-transfer-equation LST analysis found differences among park types and seasons [2]. Saleem et al. compared development patterns and LST across Lahore, Faisalabad, and Multan [3]. Tariq and Mumtaz modeled multi-temporal Lahore land-use/land-cover and LST patterns [4]. Nasar-u-Minallah et al. analyzed how landscape composition and configuration related to LST using observations from 2000, 2010, and 2020 [5]. Together, these papers show that urban growth, parks, vegetation, and Lahore’s surface heat are already studied themes.
+Hanif et al. analyzed 15 parks with Landsat-8 observations in June and November 2018. Their park cooling intensities varied by park type and season. The reported June values were 2.4 °C for urban parks, 2.1 °C for theme parks, and 1.9 °C for street parks. Their November table reports 0.27 °C for street parks, 0.09 °C for theme parks, and 0.07 °C for urban parks [2]. The paper also reports mean district LST of 35.5 °C in June and 21.5 °C in November. Its narrative is inconsistent about which park type ranks highest, so the values here follow its numerical table. These are park-to-buffer LST comparisons, not air-temperature differences. Saleem et al. compared Landsat observations from 1998 and 2017 across Lahore, Faisalabad, and Multan. They reported surface-temperature increases of about 2.0 °C, 2.2 °C, and 2.4 °C in those districts, respectively; built-up and barren areas were warmer than more vegetated areas [3].
 
-The defensible gap for this pilot is narrower. The cited spatial/LST studies do not provide this repository’s specific combination of a recent NASA POWER point/grid-cell 2-m air-temperature series, three selected MODIS NDVI summaries, a runnable beginner-level temperature-analysis script, and an illustrative multilingual explanation exercise. This is a workflow and research-communication gap, not evidence that Lahore lacks environmental heat research. Because the NDVI sample has only three observations and its extraction is undocumented, the pilot does not fill a substantive empirical gap about vegetation cooling.
+Tariq and Mumtaz mapped Lahore for 1990, 2004, and 2018 and then modeled future land-cover scenarios. Between their historical endpoints, built-up area rose from 342.54 km² to 720.31 km², while vegetation area declined from 724.53 km² to 560.63 km². Their projections extend built-up expansion to 2032 and 2046; those future values are modeled scenarios, not observed change [4]. Nasar-u-Minallah et al. compared Landsat-derived LST and landscape metrics for 2000, 2010, and 2020. They reported mean LSTs of 18.87 °C, 20.93 °C, and 22.54 °C. From 2000 to 2020, built-up area increased by 17.57% and vegetation declined by 13.32%. Impervious surfaces averaged roughly 3 °C warmer than urban green spaces, and landscape fragmentation and configuration were also related to LST [5].
+
+| Study | Design and period | Reported findings |
+|---|---|---|
+| Farid et al. [1] | Landsat classification and surface-temperature analysis, 1990–2020 | Vegetation share: 60.5% → 47.7%; built-up share: 22.9% → 46.4%; mean LST: 21.42 °C → 23.05 °C; surface urban heat island (SUHI): 1.72 °C → 2.41 °C. |
+| Hanif et al. [2] | 15 parks; June and November Landsat-8 observations in 2018 | June cooling intensity: 1.9–2.4 °C across park types; November table values: 0.07–0.27 °C. |
+| Saleem et al. [3] | Landsat comparison, 1998 and 2017, across three Punjab districts | Reported surface-temperature increases: about 2.0 °C for Lahore, 2.2 °C for Faisalabad, and 2.4 °C for Multan. |
+| Tariq and Mumtaz [4] | Lahore Landsat maps for 1990, 2004, 2018; CA–Markov scenarios | Built-up area: 342.54 → 720.31 km²; vegetation: 724.53 → 560.63 km². Projected built-up area reaches 830.22–955.53 km² in 2032–2046 scenarios. |
+| Nasar-u-Minallah et al. [5] | Landsat LST and landscape metrics, 2000, 2010, 2020 | Mean LST: 18.87 °C → 20.93 °C → 22.54 °C; impervious surfaces were roughly 3 °C warmer than green spaces. |
+
+**Table 1.** Selected quantitative results from five Lahore-focused remote-sensing studies. The periods, spatial extents, classifications, and LST methods differ; values are not a harmonized time series and are not directly comparable with NASA POWER T2M.
+
+These studies demonstrate why the research gap must be framed narrowly. Lahore already has multi-decadal land-cover/LST studies, park-specific cooling comparisons, cross-city comparisons, and analyses of landscape configuration. The present repository instead combines a recent NASA POWER point/grid-cell 2-m air-temperature series, three selected MODIS NDVI summaries, a runnable beginner-level temperature-analysis script, and an illustrative multilingual explanation exercise. This is a workflow and research-communication contribution, not evidence that the environmental heat topic is unstudied. Three undocumented NDVI summaries do not fill an empirical gap about vegetation cooling.
 
 ### Research question
 
@@ -81,15 +93,51 @@ The four criteria were factual accuracy, appropriate caution, clarity, and consi
 
 ## 4. Findings
 
-### 4.1 Daily temperature coverage and seasonal pattern
+### 4.1 Daily temperature coverage, distribution, and seasonal pattern
 
-The cleaned NASA POWER file has 955 daily records and no missing values in its seven stored columns. Coverage is complete from 1 January 2024 through 12 August 2026. It includes 366 days in 2024, 365 days in 2025, and 224 days in 2026.
+The cleaned file contains 955 daily observations from 1 January 2024 through 12 August 2026. It has no missing values in its seven stored fields. The annual coverage is 366 days in 2024, 365 days in 2025, and 224 days in 2026.
 
-The monthly summaries show a strong annual cycle. The highest monthly mean in each year occurred in June: 38.44 °C in 2024, 36.52 °C in 2025, and 35.32 °C in 2026. July monthly means were 34.92 °C, 30.83 °C, and 34.10 °C, respectively. The July 2025 mean was 4.09 °C below July 2024 and 3.27 °C below July 2026. These are differences among the archived monthly means, not evidence of a multi-year climate trend.
+Across all 955 observations, daily mean T2M averaged 25.42 °C, with a median of 26.83 °C and a standard deviation of 8.42 °C. The 5th and 95th percentiles were 12.00 °C and 37.91 °C. The full observed range of daily mean T2M was 7.68–41.48 °C. These summary statistics combine winter and summer days and therefore describe the full short archive, not a stable annual climate normal.
 
-Annual mean T2M was 25.24 °C across 366 days in 2024 and 25.01 °C across 365 days in 2025. The 2026 mean was 26.40 °C over the first 224 days only and is not a full-year value. As a same-month-window comparison, January–July means were 26.05 °C in 2024, 26.65 °C in 2025, and 26.14 °C in 2026, using 212–213 daily records per window. The partial year and short observation period limit interpretation of annual differences.
+| Coverage year | Days | Mean T2M (°C) | Median (°C) | SD (°C) | Highest daily mean (°C) | Lowest daily mean (°C) |
+|---|---:|---:|---:|---:|---:|---:|
+| 2024 | 366 | 25.24 | 26.48 | 8.83 | 41.48 | 10.23 |
+| 2025 | 365 | 25.01 | 26.27 | 7.85 | 41.40 | 10.76 |
+| 2026 through 12 Aug | 224 | 26.40 | 29.06 | 8.58 | 39.62 | 7.68 |
 
-The highest T2M_MAX value in the archived file was 49.36 °C on 11 June 2025. Daily T2M_MAX exceeded 45 °C on 57 days across the full period. Daily mean T2M exceeded 40 °C on six days in 2024 and eight days in 2025; no such day appears in the available 2026 rows. These counts describe this archived NASA POWER point series and are not station-record claims.
+**Table 2.** Annual descriptive statistics for daily mean T2M. The 2026 row covers only 1 January–12 August.
+
+The complete years 2024 and 2025 had similar annual means, differing by 0.23 °C. The 2026 mean of 26.40 °C covers only January through 12 August and is affected by the missing later-year months. A same-window January–July comparison gives means of 26.05 °C in 2024, 26.65 °C in 2025, and 26.14 °C in 2026. These brief year-to-year contrasts are descriptive and do not estimate a long-term trend.
+
+The monthly values show a recurring warm-season peak. June had the highest monthly mean in each year: 38.44 °C in 2024, 36.52 °C in 2025, and 35.32 °C in 2026. July means were 34.92 °C, 30.83 °C, and 34.10 °C. The 2025 July mean was 4.09 °C below the 2024 value and 3.27 °C below the 2026 value. April also differed across years: its mean was 26.82 °C in 2024, 31.19 °C in 2025, and 26.95 °C in 2026. The complete monthly record is shown below; parenthetical values give the number of available daily observations.
+
+| Month | 2024 mean (days) | 2025 mean (days) | 2026 mean (days) |
+|---|---:|---:|---:|
+| January | 12.25 (31) | 13.78 (31) | 12.01 (31) |
+| February | 14.36 (29) | 17.19 (28) | 17.76 (28) |
+| March | 20.49 (31) | 21.93 (31) | 23.13 (31) |
+| April | 26.82 (30) | 31.19 (30) | 26.95 (30) |
+| May | 34.76 (31) | 34.63 (31) | 33.23 (31) |
+| June | 38.44 (30) | 36.52 (30) | 35.32 (30) |
+| July | 34.92 (31) | 30.83 (31) | 34.10 (31) |
+| August | 30.19 (31) | 29.07 (31) | 30.91 (12) |
+| September | 29.35 (30) | 28.30 (30) | — |
+| October | 26.45 (31) | 23.98 (31) | — |
+| November | 21.10 (30) | 17.49 (30) | — |
+| December | 13.52 (31) | 14.89 (31) | — |
+
+**Table 3.** Monthly means of daily T2M in °C. A dash indicates months after the archive end date; August 2026 is partial.
+
+The largest daily maximum temperature, T2M_MAX, was 49.36 °C on 11 June 2025. The highest daily mean T2M was 41.48 °C on 18 June 2024. The lowest daily mean was 7.68 °C on 24 January 2026, when the daily minimum T2M_MIN was 0.93 °C. These extrema are values in this archived NASA POWER point series, not independent station records.
+
+| Coverage year | Days | Daily mean T2M > 35 °C | Daily mean T2M > 40 °C | Daily T2M_MAX > 45 °C |
+|---|---:|---:|---:|---:|
+| 2024 | 366 | 64 | 6 | 31 |
+| 2025 | 365 | 36 | 8 | 18 |
+| 2026 through 12 Aug | 224 | 42 | 0 | 8 |
+| **Full archive** | **955** | **142** | **14** | **57** |
+
+**Table 4.** Counts of days above selected thresholds in the archived series. The 2026 counts cover an incomplete year. T2M and T2M_MAX are separate daily variables, so the threshold columns use different measures.
 
 ![Daily mean 2-m air temperature in the archived Lahore-area series](figures/daily_temperature_2024_2026.png)
 
@@ -101,7 +149,9 @@ The highest T2M_MAX value in the archived file was 49.36 °C on 11 June 2025. Da
 
 ### 4.2 Three selected NDVI–temperature pairs
 
-The reported mean NDVI values increased across the three selected observations. Their paired temperature values did not move in one direction: the listed T2M fell from 38.76 °C in June 2024 to 31.10 °C in June 2025, then rose to 34.07 °C in July 2026.
+The reported mean NDVI values increased at each selected date: by 0.0339 from June 2024 to June 2025, then by 0.0329 to July 2026. The total difference between the first and last reported NDVI summaries is 0.0668. These are differences among three selected summaries, not a city-wide vegetation trend.
+
+Their paired daily mean temperatures did not move in one direction. T2M fell by 7.66 °C from the first pair to the second, then rose by 2.97 °C in the third pair. The 2026 matched value was 4.69 °C below the 2024 value. The matched daily observations also sit in a broader seasonal context: June mean T2M was 38.44 °C in 2024 and 36.52 °C in 2025, while July mean T2M was 34.10 °C in 2026. The 2025 matched daily value of 31.10 °C is below that month's mean; a single daily observation should not be read as a monthly estimate.
 
 | NDVI summary date | Mean NDVI | Matched daily mean T2M | Month |
 |---|---:|---:|---|
@@ -109,7 +159,7 @@ The reported mean NDVI values increased across the three selected observations. 
 | 26 June 2025 | 0.3413 | 31.10 °C | June |
 | 12 July 2026 | 0.3742 | 34.07 °C | July |
 
-**Table 1.** Three selected NDVI summaries and the matched NASA POWER daily mean temperature recorded in the repository.
+**Table 5.** Three selected NDVI summaries and the matched NASA POWER daily mean temperature recorded in the repository.
 
 ![Three selected NDVI and temperature observations](figures/ndvi_temperature_scatter.png)
 
@@ -125,17 +175,19 @@ The selected values do not show a consistent inverse pairing. This does not esta
 | Urdu | 2/2 | 2/2 | 2/2 | 2/2 | 8/8 |
 | Roman Urdu | 2/2 | 2/2 | 2/2 | 2/2 | 8/8 |
 
-**Table 2.** Scores reported in the manuscript for one response per language form. The responses and scoring justifications are not included in the repository.
+**Table 6.** Scores reported in the manuscript for one response per language form. The responses and scoring justifications are not included in the repository.
 
 The scoring summary says that each response described the selected NDVI rise and the temperature decrease-then-increase, noted the three-observation limitation, and avoided a causal claim. Since the source responses and criterion-level records are unavailable, those statements and totals remain reported results rather than independently verifiable results. One evaluator and one response per language cannot characterize broader language performance.
 
 ## 5. Discussion
 
-The archived temperature series shows strong seasonality, with June as the warmest monthly mean in each year represented. The June means vary across the three years. The available record is short, and 2026 covers only January through 12 August. These data support a descriptive account of this point/grid-cell series, not a long-term temperature trend or a city-wide characterization.
+The temperature summaries show both a clear seasonal cycle and short-term variation. June was the warmest monthly mean in each year, while April and July varied noticeably between years. The complete annual mean for 2024 exceeded that for 2025 by only 0.23 °C. In the matched January–July window, the 2025 mean was 0.60 °C higher than 2024, while the 2026 mean was between the two. This non-monotonic pattern over roughly two and a half years is not evidence for a warming or cooling trend. Threshold counts and extremes add detail about the archived series, but they remain model-grid outputs and are not station records or city-wide heat-exposure counts.
 
-The three NDVI pairs also remain descriptive. Although the reported NDVI values rise from one selected date to the next, temperature falls and then rises. Dates differ by month in the last pair, and the variables represent different spatial and physical quantities. NASA POWER T2M is an estimate of air temperature at a coarse grid cell; MODIS NDVI represents vegetation greenness summarized over the study boundary. They should not be interpreted as direct measurements of one local surface process.
+The comparison studies report multi-decadal or spatially resolved LST patterns. Farid et al. and Nasar-u-Minallah et al. both report rising LST alongside changes in built-up and vegetated cover [1] [5]. Hanif et al. report season- and park-type variation in park-to-buffer LST contrasts [2]. Saleem et al. report similar built-up/vegetation patterns across three Punjab districts [3], while Tariq and Mumtaz combine historical Lahore mapping with future scenarios [4]. Together, these findings support the relevance of vegetation and urban form to surface-heat research. They do not validate or contradict the present NASA POWER point series because LST and T2M are different quantities, and the years, spatial scales, and methods are not aligned.
 
-The pilot’s contribution is therefore methodological and communicative. It puts a specific recent temperature archive, simple plotting code, a small NDVI comparison, and a multilingual explanation exercise into one inspectable project. Its gap is distinct from the established Lahore LST literature, which uses larger spatial datasets and land-cover analyses [1–5]. The current files do not support an environmental claim that vegetation reduced temperature or a general conclusion about multilingual AI quality.
+The three selected NDVI values increase by 0.0668 from first to last, while their daily mean temperature pairs fall and then rise. They do not provide a stable inverse relationship. The matched 2025 daily T2M of 31.10 °C is 5.42 °C below the June 2025 monthly mean of 36.52 °C, illustrating how one selected day differs from its month-level context. The NDVI summaries also lack source-item and quality-screening records. The pairwise comparison therefore cannot isolate vegetation effects from date selection, seasonal conditions, weather, or the different spatial supports of the products.
+
+The pilot’s contribution is methodological and communicative. It combines an inspectable recent temperature archive and analysis script with a small NDVI comparison and an illustrative multilingual explanation exercise. Its specific gap is separate from Lahore’s established LST literature [1–5]. The current files do not support a causal environmental claim or a general conclusion about multilingual AI quality.
 
 ## 6. Limitations and next steps
 
@@ -147,9 +199,9 @@ A stronger follow-up should preserve reproducible MODIS extraction code, exact g
 
 ## 7. Conclusion
 
-The available archive contains 955 complete daily NASA POWER T2M records through 12 August 2026 and three reported MODIS NDVI summaries. Monthly temperature means show a seasonal cycle and year-to-year variation; the partial 2026 record cannot be compared with complete annual means. The three NDVI values rise while matched temperature first falls and then rises, so the selected pairs do not show a consistent inverse pattern.
+The expanded descriptive analysis covers all 955 archived daily records, including annual distributions, month-by-month means, temperature thresholds, and dated extrema. It shows a seasonal cycle, but the short series and incomplete 2026 coverage do not establish a long-term trend. Five Lahore remote-sensing studies report substantial historical land-cover and LST findings, including differences by park type and landscape configuration. Those spatial LST results provide the environmental context, not a direct comparison with the pilot’s NASA POWER 2-m air temperatures.
 
-The manuscript’s reported 8/8 scores for one AI response per language are limited to the described exercise and cannot be independently audited from the current repository. The project is best described as a partially reproducible workflow and explanation pilot, not a causal estimate of vegetation cooling or a substantive new finding about Lahore’s urban heat.
+The three reported NDVI values rise, while their matched temperatures fall and then rise. The AI scores describe one response per language and cannot be independently audited from current files. The project remains a partially reproducible workflow and explanation pilot, not a causal estimate of vegetation cooling or a new city-wide environmental finding.
 
 ## References
 
