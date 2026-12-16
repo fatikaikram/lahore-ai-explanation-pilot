@@ -73,27 +73,27 @@ The companion request script uses the NASA POWER daily point endpoint, the Renew
 
 NDVI is a spectral index related to vegetation greenness. The standard MODIS/Terra MOD13A1 Version 6.1 product is a 16-day composite at 500-m spatial resolution; its product documentation specifies an NDVI scale factor of 0.0001 [6]. The repository reports three area-mean values inside the study box: 0.3074 on 25 June 2024, 0.3413 on 26 June 2025, and 0.3742 on 12 July 2026.
 
-These dates and values are recorded in `data/ndvi_matched.csv`. The protocol calls these selected dates but does not say whether they are MODIS composite dates or dates used to select satellite products. The repository does not preserve source granule/item IDs or exact composite dates, so the recorded dates should be understood as NDVI selection/summary dates, not verified composite dates. It also lacks the pixel mask, QA rules, scale-factor operation, valid-pixel counts, and spatial aggregation code. The MODIS extraction is therefore not independently reproducible from the repository.
+These dates and values are recorded in `data/ndvi_matched.csv`. The protocol calls them selected dates but does not say whether they are composite dates or dates used to select satellite products. Exact composite dates, source granules, QA rules, and extraction code are not saved, so the MODIS values cannot be reproduced from the repository.
 
 ### 3.4 Pairing and descriptive analysis
 
-The project protocol specifies selecting the nearest daily T2M value within ±10 days of each recorded NDVI date. The CSV records temperatures of 38.76 °C, 31.10 °C, and 34.07 °C alongside the NDVI dates, but has no separate temperature-date or match-offset field. The exact daily observations paired with the NDVI values therefore cannot be independently confirmed. In any case, a single daily T2M value does not represent temperature across the full 16-day MODIS composite period. The end-to-end selection logic is not implemented in the script, so the plotted comparison uses the pairs as recorded in the archived CSV.
+The protocol says to select the nearest daily T2M value within ±10 days of each NDVI date. The CSV lists a temperature beside each NDVI date but has no separate temperature date or matching offset, so the exact pairs cannot be checked. One daily T2M value does not represent temperature across the full 16-day MODIS composite. The script plots the pairs as recorded.
 
 The Python script loads the archived CSVs, checks required fields and missing values, prints annual and monthly summaries, and generates a daily series plot, a monthly-mean plot, and a three-point scatter plot. Monthly means are arithmetic means of the available daily T2M records. The script does not fit a regression or calculate a correlation or p-value. It reports sample standard deviations (pandas `ddof=1`) and uses pandas' default linear interpolation for percentiles. The sample size of three, non-identical dates, and differing months do not support inferential analysis.
 
 ### 3.5 Multilingual AI explanation exercise
 
-The manuscript reports that the same numerical observations and caution instructions were presented to Claude in separate new chats in English, Urdu, and Roman Urdu. One response per language was scored by one evaluator against factual accuracy, appropriate caution, clarity, and consistency with the data. Each criterion was scored from zero to two, giving a maximum of eight points. The three prompt texts are transcribed in `docs/prompts.md`; the Urdu transcription is explicitly flagged for possible OCR or encoding artifacts. Original prompt exports are not archived, so the transcriptions cannot be checked word for word against what was sent.
+The manuscript reports that Claude received the same observations and caution instructions in separate English, Urdu, and Roman Urdu chats. One response per language was scored by one evaluator on accuracy, caution, clarity, and consistency with the data. Each criterion was scored from zero to two. The prompts are transcribed in `docs/prompts.md`; its Urdu text may contain OCR or encoding errors. Original prompt exports are not saved.
 
-The prompt file gives 37.97 °C for July 2026, while the prompt transcribed in this manuscript and `data/ndvi_matched.csv` give 34.07 °C. The cleaned temperature CSV records T2M of 34.07 °C on 12 July 2026; none of its T2M, T2M_MAX, or T2M_MIN values is 37.97 °C to two decimal places. The archived data support 34.07 °C for the July 12 daily series record, but do not establish which value appeared in the AI prompts.
+`docs/prompts.md` gives 37.97 °C for July 2026; the prompt printed here and `data/ndvi_matched.csv` give 34.07 °C. The temperature CSV also records T2M of 34.07 °C on 12 July, and does not contain 37.97 °C in its temperature columns. The data support 34.07 °C for that day, but do not show which value was used in the AI prompts.
 
-The prompt file also calls the temperatures matched, but the pair CSV has no separate temperature-date field, so that match cannot be verified.
+The prompt file calls the temperatures matched, but the pair CSV has no separate temperature dates, so this cannot be checked.
 
 The English prompt transcribed in this manuscript is shown below:
 
 > You are evaluating a small exploratory research pilot in Lahore. The study uses three NDVI observations from MODIS satellite data: 0.3074 in June 2024, 0.3413 in June 2025, and 0.3742 in July 2026. The matched average temperature observations from NASA POWER were 38.76 °C, 31.10 °C, and 34.07 °C. Please explain what pattern these three observations show. Do not claim that vegetation caused the temperature differences. Clearly state the main limitation of using only three observations. Keep the explanation simple and separate what the data show from what they cannot prove.
 
-The four criteria were factual accuracy, appropriate caution, clarity, and consistency with the data. A zero indicated a material error or omission; one indicated partial success or a minor error; two indicated correct, clear, and appropriately limited treatment. For data consistency, a full score required noting the small sample, different months, and uncontrolled factors. The response texts, model/version and evaluation-date metadata, and criterion-level score justifications are not included in the repository, so the reported scores cannot be independently audited. This is an illustrative multilingual AI-explanation exercise, not a formal multilingual performance evaluation, and it cannot establish equal performance across languages.
+The rubric used four criteria: factual accuracy, caution, clarity, and consistency with the data. Each score ranged from zero to two; a full consistency score required noting the small sample, different months, and uncontrolled factors. The responses, model/version, evaluation date, and individual score justifications are not in the repository, so the scores cannot be checked. This was an illustrative explanation exercise, not a formal performance evaluation, and it cannot show equal performance across languages.
 
 ## 4. Findings
 
@@ -163,11 +163,11 @@ Their paired daily mean temperatures did not move in one direction. T2M fell by 
 | 26 June 2025 | 0.3413 | 31.10 °C | June |
 | 12 July 2026 | 0.3742 | 34.07 °C | July |
 
-**Table 5.** Three NDVI summaries and daily mean T2M values recorded in the repository. The NDVI dates are not verified MODIS composite dates, and the CSV does not contain separate temperature dates.
+**Table 5.** Three NDVI summaries and daily mean T2M values as recorded. The NDVI dates are not confirmed composite dates, and separate temperature dates are not stored.
 
 ![Three selected NDVI and temperature observations](figures/ndvi_temperature_scatter.png)
 
-**Figure 3.** Three reported NDVI–T2M pairs as recorded in the CSV. Labels show the recorded NDVI dates, not verified MODIS composite dates; exact temperature-date matches cannot be checked from the archived fields. The points are descriptive and do not support a statistical association estimate.
+**Figure 3.** Three NDVI–T2M pairs as recorded in the CSV. Labels show the recorded NDVI dates, not confirmed composite dates; separate temperature dates are not stored. The points are descriptive and do not estimate an association.
 
 The selected values do not show a consistent inverse pairing. This does not establish that vegetation has no cooling effect. A three-point comparison cannot separate vegetation from seasonal timing, weather, land cover, or other conditions. It also compares an area-mean satellite index with a gridded air-temperature estimate at a representative point.
 
@@ -195,7 +195,7 @@ The pilot’s contribution is methodological and communicative. It combines an i
 
 ## 6. Limitations and next steps
 
-The environmental comparison contains only three reported NDVI pairs. The archived CSV has no separate temperature-date field, and the recorded NDVI dates are not confirmed composite dates. A single daily T2M value does not represent the full 16-day MODIS composite period. The selected dates are not a balanced seasonal sample, and the temperature and vegetation variables differ in scale and measurement. The area boundary does not separate parks, residential land, roads, or other cover types. The exact MODIS assets, QA filtering, scale handling, and aggregation procedure are not preserved. The temperature archive also lacks its original retrieval timestamp and API response metadata.
+The comparison contains only three NDVI pairs. The CSV does not store separate temperature dates, and the NDVI dates are not confirmed composite dates. One daily T2M value does not represent a full 16-day MODIS composite. The dates are not seasonally balanced, the variables differ in scale, and the area boundary combines land-cover types. MODIS assets, QA filtering, scaling, and aggregation details are not saved. The temperature archive also lacks its retrieval timestamp and API response metadata.
 
 The illustrative AI exercise used one system, one reported response per language, and one evaluator. The prompts asked the system to avoid causal claims, so the rubric tests responses to explicit guidance. The response texts, model/version and evaluation-date metadata, criterion-level scoring justifications, and confirmation of which July 2026 value appeared in the original prompt are needed before the scores can be audited. One response per language by one evaluator cannot establish equal performance across languages.
 
