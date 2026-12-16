@@ -1,4 +1,4 @@
-# A Pilot Workflow for Lahore Temperature–NDVI Data and an Illustrative Multilingual AI-Explanation Exercise
+# A Reproducible Multilingual AI-Explanation Pilot
 
 ## Recent Lahore Temperature and Vegetation Data
 
