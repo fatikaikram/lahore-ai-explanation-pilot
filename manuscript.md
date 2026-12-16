@@ -1,4 +1,4 @@
-# A Reproducible Multilingual AI-Explanation Pilot
+# A Partially Reproducible Multilingual AI-Explanation Pilot
 
 ## Recent Lahore Temperature and Vegetation Data
 
@@ -91,7 +91,7 @@ The three values match same-date T2M records, but the original ±10-day matching
 
 The revised English prompt below uses the archived 34.07 °C value. It is not a verified record of the prompt used in the original exercise:
 
-> You are evaluating a small exploratory research pilot in Lahore. The study uses three NDVI observations from MODIS satellite data: 0.3074 in June 2024, 0.3413 in June 2025, and 0.3742 in July 2026. The matched average temperature observations from NASA POWER were 38.76 °C, 31.10 °C, and 34.07 °C. Please explain what pattern these three observations show. Do not claim that vegetation caused the temperature differences. Clearly state the main limitation of using only three observations. Keep the explanation simple and separate what the data show from what they cannot prove.
+> You are evaluating a small exploratory research pilot in Lahore. The study uses three NDVI observations from MODIS satellite data: 0.3074 in June 2024, 0.3413 in June 2025, and 0.3742 in July 2026. The data file lists daily mean T2M values from NASA POWER alongside them: 38.76 °C, 31.10 °C, and 34.07 °C. Please explain what pattern these three observations show. Do not claim that vegetation caused the temperature differences. Clearly state the main limitation of using only three observations. Keep the explanation simple and separate what the data show from what they cannot prove.
 
 The rubric used four criteria: factual accuracy, caution, clarity, and consistency with the data. Each score ranged from zero to two; a full consistency score required noting the small sample, different months, and uncontrolled factors. The responses, model/version, evaluation date, and individual score justifications are not in the repository, so the scores cannot be checked. This was an illustrative explanation exercise, not a formal performance evaluation, and it cannot show equal performance across languages.
 

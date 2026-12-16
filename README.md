@@ -1,4 +1,4 @@
-# Lahore temperature–NDVI and multilingual AI-explanation pilot
+# A Partially Reproducible Multilingual AI-Explanation Pilot
 
 **Recent Lahore Temperature and Vegetation Data**
 
@@ -88,7 +88,7 @@ The temperature summary and charts are reproducible from the included CSVs and s
 
 ```bibtex
 @misc{ikram2026lahore,
-  title        = {A Reproducible Multilingual AI-Explanation Pilot},
+  title        = {A Partially Reproducible Multilingual AI-Explanation Pilot},
   author       = {Ikram, Fatika},
   year         = {2026},
   month        = {December},
