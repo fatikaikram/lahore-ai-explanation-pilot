@@ -106,12 +106,12 @@ def save_ndvi_scatter():
             textcoords="offset points", xytext=(6, 5), fontsize=9,
         )
     ax.set_xlabel("Reported mean NDVI")
-    ax.set_ylabel("Matched daily mean T2M (°C)")
+    ax.set_ylabel("Paired daily mean T2M (°C)")
     ax.set_title("Three selected NDVI–temperature pairs")
     ax.grid(True, alpha=0.25)
     ax.text(
         0.01, 0.02,
-        "n = 3; selected dates differ; descriptive only",
+        "n = 3; exact temperature dates unverified; descriptive only",
         transform=ax.transAxes, fontsize=8, color="#444444",
     )
     fig.tight_layout()

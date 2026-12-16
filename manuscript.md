@@ -11,7 +11,7 @@ Prepared by Fatika Ikram
 
 ## Abstract
 
-This exploratory pilot documents a beginner-oriented workflow for inspecting a recent NASA POWER 2-m air-temperature series for a Lahore-area point, describing three selected MODIS Normalized Difference Vegetation Index (NDVI) summaries, and testing one AI-generated explanation in each of English, Urdu, and Roman Urdu. The archived daily temperature file contains 955 records from 1 January 2024 through 12 August 2026. Across the archive, daily mean T2M averaged 25.42 °C (median 26.83 °C; SD 8.42 °C), with a range of 7.68–41.48 °C. Monthly means show a seasonal cycle, with June highest in each year: 38.44 °C in 2024, 36.52 °C in 2025, and 35.32 °C in 2026. Daily T2M_MAX exceeded 45 °C on 57 days. The 2026 record is partial and the short series is descriptive, not a climate-trend analysis. The three reported NDVI summaries rose from 0.3074 to 0.3413 to 0.3742; matched daily mean temperatures fell from 38.76 °C to 31.10 °C and then rose to 34.07 °C. These three differently timed pairs do not establish an association or vegetation-cooling effect. Five Lahore-focused remote-sensing studies provide broader evidence of land-cover change, warming LST, park-to-buffer differences, and landscape-pattern associations, but their LST results are not directly comparable to this point/grid-cell air-temperature series. One response per language reportedly received 8/8 on a four-criterion rubric, but response text and criterion-level scoring records are not included. The repository supports rerunning temperature summaries and figures; missing MODIS extraction details and AI records make the full pilot only partially reproducible.
+This exploratory pilot documents a beginner-oriented workflow for inspecting a recent NASA POWER 2-m air-temperature series for a Lahore-area point, describing three selected MODIS Normalized Difference Vegetation Index (NDVI) summaries, and testing one AI-generated explanation in each of English, Urdu, and Roman Urdu. The archived daily temperature file contains 955 records from 1 January 2024 through 12 August 2026. Across the archive, daily mean T2M averaged 25.42 °C (median 26.83 °C; SD 8.42 °C), with a range of 7.68–41.48 °C. Monthly means show a seasonal cycle, with June highest in each year: 38.44 °C in 2024, 36.52 °C in 2025, and 35.32 °C in 2026. Daily T2M_MAX exceeded 45 °C on 57 days. The 2026 record is partial and the short series is descriptive, not a climate-trend analysis. The three reported NDVI summaries rose from 0.3074 to 0.3413 to 0.3742; paired daily mean temperatures recorded in the CSV fell from 38.76 °C to 31.10 °C and then rose to 34.07 °C. The CSV has no separate temperature-date field, so exact date matching cannot be verified. These three differently timed pairs do not establish an association or vegetation-cooling effect. Five Lahore-focused remote-sensing studies provide broader evidence of land-cover change, warming LST, park-to-buffer differences, and landscape-pattern associations, but their LST results are not directly comparable to this point/grid-cell air-temperature series. One response per language reportedly received 8/8 on a four-criterion rubric, but response text and criterion-level scoring records are not included. The repository supports rerunning temperature summaries and figures; missing MODIS extraction details and AI records make the full pilot only partially reproducible.
 
 **Keywords:** Lahore; 2-m air temperature; land-surface temperature; NDVI; NASA POWER; MODIS; reproducibility; multilingual AI evaluation
 
@@ -27,7 +27,7 @@ The project is a pilot workflow, not a new estimate of city-wide vegetation cool
 
 ## 2. Related Lahore research and the specific gap
 
-Lahore’s heat literature uses several complementary spatial designs. Farid et al. classified Landsat TM/OLI imagery for 1990, 2000, 2010, and 2020. Their results show vegetation cover falling from 60.5% to 47.7%, while built-up cover rose from 22.9% to 46.4%. Mean LST increased from 21.42 °C to 23.05 °C, and the urban–rural surface-temperature difference increased from 1.72 °C to 2.41 °C [1].
+Lahore’s heat literature uses several complementary spatial designs. Farid et al. classified Landsat TM/OLI imagery for 1990, 2000, 2010, and 2020. Their results show vegetation cover falling from 60.5% to 47.7%, while built-up cover rose from 22.9% to 46.4%. March mean LST estimates increased from 21.42 °C to 23.05 °C, and the urban–rural surface-temperature difference increased from 1.72 °C to 2.41 °C [1].
 
 Hanif et al. analyzed 15 parks with Landsat-8 observations in June and November 2018. Their park cooling intensities varied by park type and season. The reported June values were 2.4 °C for urban parks, 2.1 °C for theme parks, and 1.9 °C for street parks. Their November table reports 0.27 °C for street parks, 0.09 °C for theme parks, and 0.07 °C for urban parks [2]. The paper also reports mean district LST of 35.5 °C in June and 21.5 °C in November. Its narrative is inconsistent about which park type ranks highest, so the values here follow its numerical table. These are park-to-buffer LST comparisons, not air-temperature differences. Saleem et al. compared Landsat observations from 1998 and 2017 across Lahore, Faisalabad, and Multan. They reported surface-temperature increases of about 2.0 °C, 2.2 °C, and 2.4 °C in those districts, respectively; built-up and barren areas were warmer than more vegetated areas [3].
 
@@ -35,7 +35,7 @@ Tariq and Mumtaz mapped Lahore for 1990, 2004, and 2018 and then modeled future 
 
 | Study | Design and period | Reported findings |
 |---|---|---|
-| Farid et al. [1] | Landsat classification and surface-temperature analysis, 1990–2020 | Vegetation share: 60.5% → 47.7%; built-up share: 22.9% → 46.4%; mean LST: 21.42 °C → 23.05 °C; surface urban heat island (SUHI): 1.72 °C → 2.41 °C. |
+| Farid et al. [1] | Landsat classification and surface-temperature analysis, 1990–2020 | Vegetation share: 60.5% → 47.7%; built-up share: 22.9% → 46.4%; March mean LST: 21.42 °C → 23.05 °C; surface urban heat island (SUHI): 1.72 °C → 2.41 °C. |
 | Hanif et al. [2] | 15 parks; June and November Landsat-8 observations in 2018 | June cooling intensity: 1.9–2.4 °C across park types; November table values: 0.07–0.27 °C. |
 | Saleem et al. [3] | Landsat comparison, 1998 and 2017, across three Punjab districts | Reported surface-temperature increases: about 2.0 °C for Lahore, 2.2 °C for Faisalabad, and 2.4 °C for Multan. |
 | Tariq and Mumtaz [4] | Lahore Landsat maps for 1990, 2004, 2018; CA–Markov scenarios | Built-up area: 342.54 → 720.31 km²; vegetation: 724.53 → 560.63 km². Projected built-up area reaches 830.22–955.53 km² in 2032–2046 scenarios. |
@@ -52,7 +52,7 @@ What descriptive patterns appear in the archived 2024–12 August 2026 NASA POWE
 ### Objectives
 
 1. Describe the temporal coverage and seasonal pattern in the archived daily temperature series.
-2. Report the three selected NDVI summaries and their matched daily mean temperatures without causal or trend claims.
+2. Report the three selected NDVI summaries and their paired daily mean temperatures without causal or trend claims.
 3. Provide a reproducible script for temperature summaries and figures.
 4. Document the scope and auditability limits of the multilingual AI explanation exercise.
 5. Identify the data and evaluation materials needed for a stronger follow-up study.
@@ -65,7 +65,7 @@ The vegetation summaries are reported for a bounding box from approximately 74.2
 
 ### 3.2 NASA POWER temperature data
 
-The archived file `data/temperature_cleaned.csv` contains 955 daily rows from 1 January 2024 through 12 August 2026. Its fields are `date`, `year`, `month`, `day`, `T2M`, `T2M_MAX`, and `T2M_MIN`. T2M is daily mean 2-m air temperature; T2M_MAX and T2M_MIN are daily maximum and minimum 2-m air temperature. Values are in degrees Celsius. NASA POWER meteorological products use MERRA-2 and may append GEOS-IT data near real time; the underlying meteorological grid is nominally 0.5° latitude by 0.625° longitude. POWER documentation describes conversion to solar local time [7, 8].
+The archived file `data/temperature_cleaned.csv` contains 955 daily rows from 1 January 2024 through 12 August 2026. Its fields are `date`, `year`, `month`, `day`, `T2M`, `T2M_MAX`, and `T2M_MIN`. T2M is daily mean 2-m air temperature; T2M_MAX and T2M_MIN are daily maximum and minimum 2-m air temperature. Values are in degrees Celsius. NASA POWER meteorological products use MERRA-2 and may append GEOS-IT data near real time; the underlying meteorological grid is nominally 0.5° latitude by 0.625° longitude. The daily API defaults to solar local time when no time-standard argument is specified [7, 8].
 
 The companion request script uses the NASA POWER daily point endpoint, the Renewable Energy community setting, coordinates 31.50° N and 74.35° E, and parameters T2M, T2M_MAX, and T2M_MIN. It requests 20240101 through 20260812. The cleaning code replaces NASA's −999 missing-value flag, removes rows with missing values, and sorts by date. The archived cleaned file has no missing entries in its seven columns. The source snapshot's exact retrieval timestamp and response metadata are not recorded, so it is best treated as the frozen dataset used for this pilot, not as a versioned climate archive. NASA advises allowing recent data to mature before climate-trend analysis [8]; this short pilot does not conduct such an analysis.
 
@@ -75,15 +75,15 @@ NDVI is a spectral index related to vegetation greenness. The standard MODIS/Ter
 
 These are the dates and values recorded in `data/ndvi_matched.csv`. The repository does not preserve the source granule/item IDs, exact composite dates, pixel mask, QA rules, scale-factor operation, valid-pixel counts, or spatial aggregation code. Therefore, the values are reported as supplied by the pilot dataset; the MODIS extraction is not independently reproducible from the repository. The general MOD13A1 product specifications do not establish which processing steps were applied to these three values.
 
-### 3.4 Date matching and descriptive analysis
+### 3.4 Pairing and descriptive analysis
 
-The project protocol specifies selecting the nearest daily T2M value within ±10 days of each NDVI date. The matched CSV records temperatures of 38.76 °C, 31.10 °C, and 34.07 °C for the three listed dates. In the archived table, each temperature date coincides with the corresponding NDVI date. The matching offset is therefore zero days for each row as recorded. The end-to-end selection logic is not yet implemented in the script, so the archived rows rather than a reconstructed matching operation are the basis of the plotted comparison.
+The project protocol specifies selecting the nearest daily T2M value within ±10 days of each NDVI date. The CSV records temperatures of 38.76 °C, 31.10 °C, and 34.07 °C alongside the three listed NDVI dates, but it has no separate temperature-date or match-offset field. Exact date matching therefore cannot be independently confirmed. The end-to-end selection logic is not implemented in the script, so the plotted comparison uses the pairs as recorded in the archived CSV.
 
-The Python script loads the archived CSVs, checks required fields and missing values, prints annual and monthly summaries, and generates a daily series plot, a monthly-mean plot, and a three-point scatter plot. Monthly means are arithmetic means of the available daily T2M records. The script does not fit a regression or calculate a correlation or p-value. The sample size of three, non-identical dates, and differing months do not support inferential analysis.
+The Python script loads the archived CSVs, checks required fields and missing values, prints annual and monthly summaries, and generates a daily series plot, a monthly-mean plot, and a three-point scatter plot. Monthly means are arithmetic means of the available daily T2M records. The script does not fit a regression or calculate a correlation or p-value. It reports sample standard deviations (pandas `ddof=1`) and uses pandas' default linear interpolation for percentiles. The sample size of three, non-identical dates, and differing months do not support inferential analysis.
 
 ### 3.5 Multilingual AI explanation exercise
 
-The manuscript reports that the same numerical observations and caution instructions were presented to Claude in separate new chats in English, Urdu, and Roman Urdu. One response per language was scored by one evaluator against factual accuracy, appropriate caution, clarity, and consistency with the data. Each criterion was scored from zero to two, giving a maximum of eight points. The English prompt is included in this manuscript; the Urdu and Roman Urdu prompts are described as equivalent translations in project notes.
+The manuscript reports that the same numerical observations and caution instructions were presented to Claude in separate new chats in English, Urdu, and Roman Urdu. One response per language was scored by one evaluator against factual accuracy, appropriate caution, clarity, and consistency with the data. Each criterion was scored from zero to two, giving a maximum of eight points. The English prompt is included in this manuscript; the Urdu and Roman Urdu prompts are described as equivalent translations in project notes. The archived English prompt calls the temperature observations matched, but the CSV has no separate temperature dates, so that match cannot be verified.
 
 The English prompt used in the exercise was recorded as follows:
 
@@ -151,19 +151,19 @@ The largest daily maximum temperature, T2M_MAX, was 49.36 °C on 11 June 2025. T
 
 The reported mean NDVI values increased at each selected date: by 0.0339 from June 2024 to June 2025, then by 0.0329 to July 2026. The total difference between the first and last reported NDVI summaries is 0.0668. These are differences among three selected summaries, not a city-wide vegetation trend.
 
-Their paired daily mean temperatures did not move in one direction. T2M fell by 7.66 °C from the first pair to the second, then rose by 2.97 °C in the third pair. The 2026 matched value was 4.69 °C below the 2024 value. The matched daily observations also sit in a broader seasonal context: June mean T2M was 38.44 °C in 2024 and 36.52 °C in 2025, while July mean T2M was 34.10 °C in 2026. The 2025 matched daily value of 31.10 °C is below that month's mean; a single daily observation should not be read as a monthly estimate.
+Their paired daily mean temperatures did not move in one direction. T2M fell by 7.66 °C from the first pair to the second, then rose by 2.97 °C in the third pair. The 2026 paired value was 4.69 °C below the 2024 value. The recorded daily observations also sit in a broader seasonal context: June mean T2M was 38.44 °C in 2024 and 36.52 °C in 2025, while July mean T2M was 34.10 °C in 2026. The 2025 recorded daily value of 31.10 °C is below that month's mean; a single daily observation should not be read as a monthly estimate.
 
-| NDVI summary date | Mean NDVI | Matched daily mean T2M | Month |
+| NDVI summary date | Mean NDVI | Paired daily mean T2M recorded in CSV | Month |
 |---|---:|---:|---|
 | 25 June 2024 | 0.3074 | 38.76 °C | June |
 | 26 June 2025 | 0.3413 | 31.10 °C | June |
 | 12 July 2026 | 0.3742 | 34.07 °C | July |
 
-**Table 5.** Three selected NDVI summaries and the matched NASA POWER daily mean temperature recorded in the repository.
+**Table 5.** Three selected NDVI summaries and the paired NASA POWER daily mean temperatures recorded in the repository. The CSV does not contain separate temperature dates.
 
 ![Three selected NDVI and temperature observations](figures/ndvi_temperature_scatter.png)
 
-**Figure 3.** Three reported NDVI–T2M pairs. Labels include the year and month. The points are descriptive and do not support a statistical association estimate.
+**Figure 3.** Three reported NDVI–T2M pairs as recorded in the CSV. Labels include the year and month; exact temperature-date matches cannot be checked from the archived fields. The points are descriptive and do not support a statistical association estimate.
 
 The selected values do not show a consistent inverse pairing. This does not establish that vegetation has no cooling effect. A three-point comparison cannot separate vegetation from seasonal timing, weather, land cover, or other conditions. It also compares an area-mean satellite index with a gridded air-temperature estimate at a representative point.
 
@@ -181,17 +181,17 @@ The scoring summary says that each response described the selected NDVI rise and
 
 ## 5. Discussion
 
-The temperature summaries show both a clear seasonal cycle and short-term variation. June was the warmest monthly mean in each year, while April and July varied noticeably between years. The complete annual mean for 2024 exceeded that for 2025 by only 0.23 °C. In the matched January–July window, the 2025 mean was 0.60 °C higher than 2024, while the 2026 mean was between the two. This non-monotonic pattern over roughly two and a half years is not evidence for a warming or cooling trend. Threshold counts and extremes add detail about the archived series, but they remain model-grid outputs and are not station records or city-wide heat-exposure counts.
+The temperature summaries show both a clear seasonal cycle and short-term variation. June was the warmest monthly mean in each year, while April and July varied noticeably between years. The complete annual mean for 2024 exceeded that for 2025 by only 0.23 °C. In the same January–July calendar window, the 2025 mean was 0.60 °C higher than 2024, while the 2026 mean was between the two. This non-monotonic pattern over roughly two and a half years is not evidence for a warming or cooling trend. Threshold counts and extremes add detail about the archived series, but they remain model-grid outputs and are not station records or city-wide heat-exposure counts.
 
 The comparison studies report multi-decadal or spatially resolved LST patterns. Farid et al. and Nasar-u-Minallah et al. both report rising LST alongside changes in built-up and vegetated cover [1] [5]. Hanif et al. report season- and park-type variation in park-to-buffer LST contrasts [2]. Saleem et al. report similar built-up/vegetation patterns across three Punjab districts [3], while Tariq and Mumtaz combine historical Lahore mapping with future scenarios [4]. Together, these findings support the relevance of vegetation and urban form to surface-heat research. They do not validate or contradict the present NASA POWER point series because LST and T2M are different quantities, and the years, spatial scales, and methods are not aligned.
 
-The three selected NDVI values increase by 0.0668 from first to last, while their daily mean temperature pairs fall and then rise. They do not provide a stable inverse relationship. The matched 2025 daily T2M of 31.10 °C is 5.42 °C below the June 2025 monthly mean of 36.52 °C, illustrating how one selected day differs from its month-level context. The NDVI summaries also lack source-item and quality-screening records. The pairwise comparison therefore cannot isolate vegetation effects from date selection, seasonal conditions, weather, or the different spatial supports of the products.
+The three selected NDVI values increase by 0.0668 from first to last, while their daily mean temperature pairs fall and then rise. They do not provide a stable inverse relationship. The paired 2025 daily T2M of 31.10 °C is 5.42 °C below the June 2025 monthly mean of 36.52 °C, illustrating how one selected day differs from its month-level context. The NDVI summaries also lack source-item and quality-screening records. The pairwise comparison therefore cannot isolate vegetation effects from date selection, seasonal conditions, weather, or the different spatial supports of the products.
 
 The pilot’s contribution is methodological and communicative. It combines an inspectable recent temperature archive and analysis script with a small NDVI comparison and an illustrative multilingual explanation exercise. Its specific gap is separate from Lahore’s established LST literature [1–5]. The current files do not support a causal environmental claim or a general conclusion about multilingual AI quality.
 
 ## 6. Limitations and next steps
 
-The environmental comparison contains only three reported NDVI pairs. The selected dates are not a balanced seasonal sample, and the temperature and vegetation variables differ in scale and measurement. The area boundary does not separate parks, residential land, roads, or other cover types. The exact MODIS assets, QA filtering, scale handling, and aggregation procedure are not preserved. The temperature archive also lacks its original retrieval timestamp and API response metadata.
+The environmental comparison contains only three reported NDVI pairs. The archived CSV has no separate temperature-date field, so exact date matching cannot be verified. The selected dates are not a balanced seasonal sample, and the temperature and vegetation variables differ in scale and measurement. The area boundary does not separate parks, residential land, roads, or other cover types. The exact MODIS assets, QA filtering, scale handling, and aggregation procedure are not preserved. The temperature archive also lacks its original retrieval timestamp and API response metadata.
 
 The AI exercise used one system, one reported response per language, and one evaluator. The prompts asked the system to avoid causal claims, which is appropriate for the task but means the rubric tests response to explicit guidance. Original responses, exact translated prompts, model/version metadata, and scoring notes are required before those results can be audited or extended.
 
@@ -201,7 +201,7 @@ A stronger follow-up should preserve reproducible MODIS extraction code, exact g
 
 The expanded descriptive analysis covers all 955 archived daily records, including annual distributions, month-by-month means, temperature thresholds, and dated extrema. It shows a seasonal cycle, but the short series and incomplete 2026 coverage do not establish a long-term trend. Five Lahore remote-sensing studies report substantial historical land-cover and LST findings, including differences by park type and landscape configuration. Those spatial LST results provide the environmental context, not a direct comparison with the pilot’s NASA POWER 2-m air temperatures.
 
-The three reported NDVI values rise, while their matched temperatures fall and then rise. The AI scores describe one response per language and cannot be independently audited from current files. The project remains a partially reproducible workflow and explanation pilot, not a causal estimate of vegetation cooling or a new city-wide environmental finding.
+The three reported NDVI values rise, while their paired temperatures fall and then rise. The AI scores describe one response per language and cannot be independently audited from current files. The project remains a partially reproducible workflow and explanation pilot, not a causal estimate of vegetation cooling or a new city-wide environmental finding.
 
 ## References
 
