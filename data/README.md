@@ -5,7 +5,7 @@
 | File                      | Description                                                                 |
 |---------------------------|-----------------------------------------------------------------------------|
 | `ndvi_matched.csv`        | The three matched NDVI–temperature observations used in the pilot.          |
-| `temperature_cleaned.csv` | Placeholder. Full cleaned NASA POWER daily temperature series (955 rows).   |
+| `temperature_cleaned.csv` | Archived cleaned NASA POWER daily temperature series (955 rows).   |
 
 ## How the data were obtained
 
@@ -33,11 +33,12 @@ Approximate bounding box used for NDVI extraction:
 
 ## Matching Rule
 
-Each NDVI date was matched to the nearest available daily average temperature observation within a **±10-day** tolerance.
+The protocol specifies the nearest NASA POWER daily average temperature record within a **±10-day** tolerance of each NDVI date. In the archived matched CSV, the listed dates coincide with the NDVI dates. The exact search/tie-breaking procedure and per-row match offsets should be recorded in a future reproducible extraction/analysis script.
 
-## Important Notes
+## Reproducibility and Important Notes
 
 - The three matched rows are the only observations used for the NDVI–temperature comparison.
+- The repository does not yet include the MODIS extraction code, exact item/band identifiers, pixel quality screening, scale/offset handling, or valid-pixel counts. The NDVI values therefore cannot yet be independently reproduced from the repository.
 - No correlation, regression, or causal inference is performed or claimed.
-- Full temperature series is large; users should re-download from NASA POWER for the latest data or to reproduce exactly.
+- `temperature_cleaned.csv` is an archived snapshot. Re-running the fetch script retrieves a fresh version; record the retrieval date and version/provenance before comparing results.
 - 2026 temperature data are incomplete (year-to-date through 12 August 2026).
