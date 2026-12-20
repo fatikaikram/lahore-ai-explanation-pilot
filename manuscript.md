@@ -11,9 +11,9 @@ Prepared by Fatika Ikram
 
 ## Abstract
 
-This exploratory pilot documents a beginner-oriented workflow for inspecting a recent NASA POWER 2-m air-temperature series for a Lahore-area point, describing three selected MODIS Normalized Difference Vegetation Index (NDVI) summaries, and testing one AI-generated explanation in each of English, Urdu, and Roman Urdu. The archived daily temperature file contains 955 records from 1 January 2024 through 12 August 2026. Across the archive, daily mean T2M averaged 25.42 °C (median 26.83 °C; SD 8.42 °C), with a range of 7.68–41.48 °C. Monthly means show a seasonal cycle, with June highest in each year: 38.44 °C in 2024, 36.52 °C in 2025, and 35.32 °C in 2026. Daily T2M_MAX exceeded 45 °C on 57 days. The 2026 record is partial and the short series is descriptive, not a climate-trend analysis. The three reported NDVI summaries rose from 0.3074 to 0.3413 to 0.3742; paired daily mean temperatures recorded in the CSV fell from 38.76 °C to 31.10 °C and then rose to 34.07 °C. The three reported temperatures match same-date T2M values in the NASA POWER file, but the original ±10-day selection cannot be checked. These three differently timed pairs do not establish an association or vegetation-cooling effect. Five Lahore-focused remote-sensing studies provide broader evidence of land-cover change, warming LST, park-to-buffer differences, and landscape-pattern associations, but their LST results are not directly comparable to this point/grid-cell air-temperature series. One response per language reportedly received 8/8 on a four-criterion rubric, but response text and criterion-level scoring records are not included. The repository supports rerunning temperature summaries and figures; missing MODIS extraction details and AI records make the full pilot only partially reproducible.
+This exploratory pilot documents a beginner-oriented workflow for inspecting a recent NASA POWER 2-m air-temperature series for a Lahore-area point, describing three selected MODIS Normalized Difference Vegetation Index (NDVI) summaries, and illustrating how the same small set of observations can be explained in English, Urdu, and Roman Urdu. The archived daily temperature file contains 955 records from 1 January 2024 through 12 August 2026. Across the archive, daily mean T2M averaged 25.42 °C (median 26.83 °C; SD 8.42 °C), with a range of 7.68–41.48 °C. Monthly means show a seasonal cycle, with June highest in each year: 38.44 °C in 2024, 36.52 °C in 2025, and 35.32 °C in 2026. Daily T2M_MAX exceeded 45 °C on 57 days. The 2026 record is partial and the short series is descriptive, not a climate-trend analysis. The three reported NDVI summaries rose from 0.3074 to 0.3413 to 0.3742; paired daily mean temperatures recorded in the CSV fell from 38.76 °C to 31.10 °C and then rose to 34.07 °C. The three reported temperatures match same-date T2M values in the NASA POWER file, but the original ±10-day selection cannot be checked. These three differently timed pairs do not establish an association or vegetation-cooling effect. Five Lahore-focused remote-sensing studies provide broader evidence of land-cover change, warming LST, park-to-buffer differences, and landscape-pattern associations, but their LST results are not directly comparable to this point/grid-cell air-temperature series. The multilingual exercise is illustrative; its original response text and criterion-level scoring records are not included, so no language-performance result can be independently assessed. The repository supports rerunning temperature summaries and figures; missing MODIS extraction details and AI records make the full pilot only partially reproducible.
 
-**Keywords:** Lahore; 2-m air temperature; land-surface temperature; NDVI; NASA POWER; MODIS; reproducibility; multilingual AI evaluation
+**Keywords:** Lahore; 2-m air temperature; land-surface temperature; NDVI; NASA POWER; MODIS; reproducibility; multilingual AI explanation
 
 ---
 
@@ -25,7 +25,7 @@ Previous Lahore research is substantial rather than absent. Landsat analyses hav
 
 The project is a pilot workflow, not a new estimate of city-wide vegetation cooling. Its purpose is to make the archived data, descriptive calculations, and limitations easier to inspect, while identifying what would be needed for a stronger environmental or multilingual evaluation study.
 
-## 2. Related Lahore research and the specific gap
+## 2. Related Lahore research and project scope
 
 Lahore’s heat literature uses several complementary spatial designs. Farid et al. classified Landsat TM/OLI imagery for 1990, 2000, 2010, and 2020. Their results show vegetation cover falling from 60.5% to 47.7%, while built-up cover rose from 22.9% to 46.4%. March mean LST estimates increased from 21.42 °C to 23.05 °C, and the urban–rural surface-temperature difference increased from 1.72 °C to 2.41 °C [1].
 
@@ -43,18 +43,18 @@ Tariq and Mumtaz mapped Lahore for 1990, 2004, and 2018 and then modeled future 
 
 **Table 1.** Selected quantitative results from five Lahore-focused remote-sensing studies. The periods, spatial extents, classifications, and LST methods differ; values are not a harmonized time series and are not directly comparable with NASA POWER T2M.
 
-These studies demonstrate why the research gap must be framed narrowly. Lahore already has multi-decadal land-cover/LST studies, park-specific cooling comparisons, cross-city comparisons, and analyses of landscape configuration. The present repository instead combines a recent NASA POWER point/grid-cell 2-m air-temperature series, three selected MODIS NDVI summaries, a runnable beginner-level temperature-analysis script, and an illustrative multilingual explanation exercise. This is a workflow and research-communication contribution, not evidence that the environmental heat topic is unstudied. Three undocumented NDVI summaries do not fill an empirical gap about vegetation cooling.
+These studies show that Lahore already has multi-decadal land-cover/LST studies, park-specific cooling comparisons, cross-city comparisons, and analyses of landscape configuration. The present repository combines a recent NASA POWER point/grid-cell 2-m air-temperature series, three selected MODIS NDVI summaries, a runnable beginner-level temperature-analysis script, and an illustrative multilingual explanation exercise. This is a workflow and research-communication contribution, not evidence that the environmental heat topic is unstudied. The three NDVI summaries do not fill an empirical gap about vegetation cooling. The literature discussion is focused rather than systematic; the repository does not preserve a database search, search date, or selection log.
 
 ### Research question
 
-What descriptive patterns appear in the archived 2024–12 August 2026 NASA POWER daily temperature data and three reported NDVI–temperature pairs, and what did the documented one-response-per-language AI exercise report about explaining those data in English, Urdu, and Roman Urdu?
+What descriptive patterns appear in the archived 2024–12 August 2026 NASA POWER daily temperature data, and how can the repository document the three reported NDVI–temperature pairs and the limits of an illustrative explanation exercise in English, Urdu, and Roman Urdu?
 
 ### Objectives
 
 1. Describe the temporal coverage and seasonal pattern in the archived daily temperature series.
 2. Report the three selected NDVI summaries and their paired daily mean temperatures without causal or trend claims.
 3. Provide a reproducible script for temperature summaries and figures.
-4. Document the scope and auditability limits of the multilingual AI explanation exercise.
+4. Describe the multilingual AI explanation exercise as illustrative and document which records are unavailable for auditing it.
 5. Identify the data and evaluation materials needed for a stronger follow-up study.
 
 ## 3. Data and methods
@@ -83,7 +83,7 @@ The Python script loads the archived CSVs, checks required fields and missing va
 
 ### 3.5 Multilingual AI explanation exercise
 
-The manuscript reports that Claude received numerical observations and caution instructions in separate English, Urdu, and Roman Urdu chats. One response per language was scored by one evaluator on accuracy, caution, clarity, and consistency with the data. Each criterion was scored from zero to two. The prompts are transcribed in `docs/prompts.md`; its Urdu text may contain OCR or encoding errors. Original prompt exports are not saved.
+The archived manuscript records that Claude received numerical observations and caution instructions in separate English, Urdu, and Roman Urdu chats. It also records one response per language and a four-criterion rubric scored from zero to two by one evaluator. The prompts are transcribed in `docs/prompts.md`; its Urdu text may contain OCR or encoding errors. Original prompt exports and response texts are not saved. The repository therefore documents an illustrative exercise, not an auditable evaluation of language performance.
 
 `docs/prompts.md` gives 37.97 °C for July 2026; the prompt printed here and `data/ndvi_matched.csv` give 34.07 °C. The temperature CSV also records T2M of 34.07 °C on 12 July, and does not contain 37.97 °C in its temperature columns. The data support 34.07 °C for that day, but do not show which value was used in the AI prompts.
 
@@ -93,7 +93,7 @@ The revised English prompt below uses the archived 34.07 °C value. It is not a 
 
 > You are evaluating a small exploratory research pilot in Lahore. The study uses three NDVI observations from MODIS satellite data: 0.3074 in June 2024, 0.3413 in June 2025, and 0.3742 in July 2026. The data file lists daily mean T2M values from NASA POWER alongside them: 38.76 °C, 31.10 °C, and 34.07 °C. Please explain what pattern these three observations show. Do not claim that vegetation caused the temperature differences. Clearly state the main limitation of using only three observations. Keep the explanation simple and separate what the data show from what they cannot prove.
 
-The rubric used four criteria: factual accuracy, caution, clarity, and consistency with the data. Each score ranged from zero to two; a full consistency score required noting the small sample, different months, and uncontrolled factors. The responses, model/version, evaluation date, and individual score justifications are not in the repository, so the scores cannot be checked. This was an illustrative explanation exercise, not a formal performance evaluation, and it cannot show equal performance across languages.
+The archived rubric lists four criteria: factual accuracy, caution, clarity, and consistency with the data. Each criterion is scored from zero to two. The responses, model/version, evaluation date, and individual score justifications are not in the repository, so the earlier reported scores cannot be checked. They are not used here as findings. This was an illustrative explanation exercise, not a formal performance evaluation, and it cannot show equal performance across languages.
 
 ## 4. Findings
 
@@ -171,17 +171,9 @@ Their paired daily mean temperatures did not move in one direction. T2M fell by 
 
 The selected values do not show a consistent inverse pairing. This does not establish that vegetation has no cooling effect. A three-point comparison cannot separate vegetation from seasonal timing, weather, land cover, or other conditions. It also compares an area-mean satellite index with a gridded air-temperature estimate at a representative point.
 
-### 4.3 Reported AI rubric scores
+### 4.3 Multilingual explanation exercise: documentation status
 
-| Language form | Accuracy | Caution | Clarity | Data consistency | Total |
-|---|---:|---:|---:|---:|---:|
-| English | 2/2 | 2/2 | 2/2 | 2/2 | 8/8 |
-| Urdu | 2/2 | 2/2 | 2/2 | 2/2 | 8/8 |
-| Roman Urdu | 2/2 | 2/2 | 2/2 | 2/2 | 8/8 |
-
-**Table 6.** Scores reported in the manuscript for one response per language form. The responses and scoring justifications are not included in the repository.
-
-The scoring summary says that each response described the selected NDVI rise and the temperature decrease-then-increase, noted the three-observation limitation, and avoided a causal claim. Since the source responses and criterion-level records are unavailable, those statements and totals remain reported results rather than independently verifiable results. One evaluator and one response per language cannot characterize broader language performance.
+The repository preserves prompt transcriptions and a scoring rubric, but not the original prompt exports, AI responses, model/version, evaluation date, or criterion-level scoring justifications. A previous manuscript draft recorded perfect scores for all three language forms. Because the response and scoring records are unavailable, those scores are omitted from the findings and cannot support a comparison across languages. The exercise is retained as an illustration of explaining the archived observations, not as a formal performance evaluation.
 
 ## 5. Discussion
 
@@ -191,7 +183,7 @@ The comparison studies report multi-decadal or spatially resolved LST patterns. 
 
 The three selected NDVI values increase by 0.0668 from first to last, while their daily mean temperature pairs fall and then rise. They do not provide a stable inverse relationship. The paired 2025 daily T2M of 31.10 °C is 5.42 °C below the June 2025 monthly mean of 36.52 °C, illustrating how one selected day differs from its month-level context. The NDVI summaries also lack source-item and quality-screening records. The pairwise comparison therefore cannot isolate vegetation effects from date selection, seasonal conditions, weather, or the different spatial supports of the products.
 
-The pilot’s contribution is methodological and communicative. It combines an inspectable recent temperature archive and analysis script with a small NDVI comparison and an illustrative multilingual explanation exercise. Its specific gap is separate from Lahore’s established LST literature [1–5]. The current files do not support a causal environmental claim or a general conclusion about multilingual AI quality.
+The pilot’s contribution is methodological and communicative. It combines an inspectable recent temperature archive and analysis script with a small NDVI comparison and an illustrative multilingual explanation exercise. It complements, rather than replaces, Lahore’s established LST literature [1–5]. The current files do not support a causal environmental claim or a general conclusion about multilingual AI quality.
 
 ## 6. Limitations and next steps
 
@@ -205,7 +197,7 @@ A stronger follow-up should preserve reproducible MODIS extraction code, exact g
 
 The expanded descriptive analysis covers all 955 archived daily records, including annual distributions, month-by-month means, temperature thresholds, and dated extrema. It shows a seasonal cycle, but the short series and incomplete 2026 coverage do not establish a long-term trend. Five Lahore remote-sensing studies report substantial historical land-cover and LST findings, including differences by park type and landscape configuration. Those spatial LST results provide the environmental context, not a direct comparison with the pilot’s NASA POWER 2-m air temperatures.
 
-The three reported NDVI values rise, while their paired temperatures fall and then rise. The AI scores describe one response per language and cannot be independently audited from current files; they do not establish equal performance across languages. The project remains a partially reproducible workflow and explanation pilot, not a causal estimate of vegetation cooling or a new city-wide environmental finding.
+The three reported NDVI values rise, while their paired temperatures fall and then rise. The multilingual AI component remains an illustrative exercise: the original responses and score justifications are unavailable, so no comparison of language performance is reported. The project remains a partially reproducible workflow and explanation pilot, not a causal estimate of vegetation cooling or a new city-wide environmental finding.
 
 ## References
 
@@ -224,4 +216,4 @@ AI tools supported brainstorming, language editing, translation checks, and the 
 
 ## Reproducibility note
 
-Run `python src/analysis_example.py` from the repository root to check the three same-date T2M values, regenerate the figures, and print temperature summaries. The script does not recreate the MODIS extraction or original ±10-day selection, or audit the AI scores. The repository is therefore partially reproducible. The Mendeley-compatible bibliography is supplied as `references.bib`.
+Run `python src/analysis_example.py` from the repository root to check the three same-date T2M values, regenerate the figures, and print temperature summaries. The script does not recreate the MODIS extraction or original ±10-day selection, or verify the historical AI scores. The repository is therefore partially reproducible. The Mendeley-compatible bibliography is supplied as `references.bib`.

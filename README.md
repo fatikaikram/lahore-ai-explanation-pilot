@@ -11,7 +11,7 @@ Prepared by Fatika Ikram — 16 December 2026
 
 ## Study focus
 
-This pilot documents a beginner-oriented workflow for describing an archived NASA POWER daily 2-m air-temperature series, three selected MODIS NDVI summaries, and one reported AI explanation in each of English, Urdu, and Roman Urdu. It is not a causal estimate of vegetation cooling. The temperature analysis and figures can be rerun; the MODIS extraction workflow and verbatim AI records are not included, so full reproduction is not yet possible.
+This pilot documents a beginner-oriented workflow for describing an archived NASA POWER daily 2-m air-temperature series, three selected MODIS NDVI summaries, and an illustrative exercise in explaining the observations in English, Urdu, and Roman Urdu. It is not a causal estimate of vegetation cooling or a formal comparison of AI performance across languages. The temperature analysis and figures can be rerun; the MODIS extraction workflow and verbatim AI records are not included, so full reproduction is not yet possible.
 
 ## Main descriptive findings
 
@@ -21,9 +21,9 @@ This pilot documents a beginner-oriented workflow for describing an archived NAS
 - Daily maximum T2M exceeded **45 °C on 57 days**; daily mean T2M exceeded **40 °C on 14 days**. The 2026 counts use an incomplete year.
 - Five published Lahore studies provide historical and spatial context. They report changes in vegetation and built-up cover, LST rises across study periods, differences in park-to-buffer cooling by season/type, and associations between landscape configuration and LST. These LST findings are not directly comparable to the point/grid-cell T2M series.
 - The three reported NDVI summaries rise from **0.3074** to **0.3413** to **0.3742**, while their same-date daily mean temperatures fall from **38.76 °C** to **31.10 °C** and then rise to **34.07 °C**. The three listed values match same-date NASA POWER T2M records; the original ±10-day selection is not recorded. This three-pair result does not establish an association or cooling effect.
-- The AI results report 8/8 for one response in each language form, scored by one evaluator; source responses and score notes are absent.
+- The repository preserves prompt transcriptions and a scoring rubric, but not the original responses or itemized scoring justifications. Earlier reported perfect scores are therefore not independently verifiable and are not treated as findings in the manuscript.
 
-The manuscript's gap statement is narrow: Lahore already has substantial LST, land-cover, urban heat, and park-cooling literature. This pilot contributes a documented recent point/grid-cell air-temperature workflow paired with three selected NDVI summaries and an illustrative multilingual explanation exercise. It remains partially reproducible.
+The manuscript's scope is narrow: Lahore already has substantial LST, land-cover, urban heat, and park-cooling literature. This pilot contributes a documented recent point/grid-cell air-temperature workflow paired with three selected NDVI summaries and an illustrative multilingual explanation exercise. The literature discussion is focused, not systematic; the repository does not preserve a database search or selection log. The project remains partially reproducible.
 
 ## Figures
 

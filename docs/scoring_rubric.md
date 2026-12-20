@@ -1,5 +1,7 @@
 # AI Explanation Scoring Rubric
 
+This is the rubric preserved from the pilot record. It documents the intended criteria only; the original AI responses and criterion-level score justifications are not available, so the reported scores cannot be independently verified.
+
 Maximum score = **8 points** (4 criteria × 0–2 points each).
 
 | Criterion                  | 0 points                                      | 1 point                                              | 2 points                                                              |
@@ -19,6 +21,6 @@ Maximum score = **8 points** (4 criteria × 0–2 points each).
 
 ## Notes
 
-- Only one evaluator scored the responses in the original pilot.
-- Results are specific to the tested Claude system, prompt design, dataset, and collection date.
+- An earlier manuscript draft reports that one evaluator scored one response in each language form. The available records do not include the responses, model/version, evaluation date, or criterion-level scoring justifications.
+- Do not treat the earlier reported scores as verified results or as evidence of equivalent performance across languages.
 - Independent human evaluators and a larger set of examples would be required for stronger claims about multilingual performance.

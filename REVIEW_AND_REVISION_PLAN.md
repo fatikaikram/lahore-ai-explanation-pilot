@@ -11,11 +11,14 @@ The manuscript is framed as an exploratory workflow and an illustrative AI-expla
 - Replaced abbreviated references with complete citations and DOI links. Added `references.bib` for Mendeley import and `docs/literature_review_sources.md` to record the sources and claims used.
 - Updated the README and data guide to describe the revised figures, results, limitations, and import steps.
 - Kept the partial reproducibility label and preserved the limitations around missing MODIS extraction code and AI source records.
+- Reframed the AI component as an illustrative explanation exercise and removed the historical perfect scores from the manuscript findings because the source responses and criterion-level rationales are unavailable.
+- Clarified that the literature discussion is focused, not systematic, because the repository does not preserve a database search or selection log.
+- Kept the 37.97 °C versus 34.07 °C prompt discrepancy unresolved rather than inferring which value was used in the original AI chats.
 
 ## Work still needed for a stronger empirical study
 
 1. **Reproduce the NDVI values.** Add extraction code or an executed notebook; exact collection item/granule IDs; asset/band identifiers; scale, fill-value and QA handling; composite-date selection; geometry/CRS; and valid-pixel counts. MOD13A1 is a 16-day product, so document how each labeled date maps to its composite.
-2. **Make the matching operation executable.** The stored temperature dates equal the three NDVI dates, giving recorded offsets of zero days. Add the selection/tie-breaking code and output audit fields. The temperature point/grid cell is not a spatial mean over the NDVI region.
+2. **Make the matching operation executable.** The three recorded temperatures match same-date NASA POWER T2M rows, but the pair CSV stores no separate matched-temperature date or original selection offset. The original ±10-day matching cannot therefore be verified or described as having zero-day offsets. Add the selection/tie-breaking code and output audit fields. The temperature point/grid cell is not a spatial mean over the NDVI region.
 3. **Expand the environmental sample for environmental claims.** Use repeated and season-matched observations. For spatial cooling, use spatial LST, land-cover units, and appropriate weather/season controls rather than three point/grid-cell air-temperature comparisons.
 4. **Make AI evaluation auditable.** Add verbatim prompts and outputs, exact model/version, run date/settings, and criterion-by-criterion scoring notes. A stronger evaluation would use repeated cases, multiple responses, independent bilingual evaluators, and documented agreement/adjudication.
 5. **Complete source provenance.** Record the NASA POWER retrieval timestamp and original request/response metadata. Preserve a versioned snapshot and checksum when refreshing the CSV.
