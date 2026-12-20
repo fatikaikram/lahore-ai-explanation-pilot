@@ -1,6 +1,6 @@
-# A Partially Reproducible Multilingual AI-Explanation Pilot
+# A Partially Reproducible Descriptive Workflow for Lahore Temperature and Vegetation Data
 
-**Recent Lahore Temperature and Vegetation Data**
+**Descriptive analysis of archived NASA POWER data and reported MODIS summaries**
 
 *Exploratory pilot study*
 Prepared by Fatika Ikram — 16 December 2026
@@ -11,7 +11,7 @@ Prepared by Fatika Ikram — 16 December 2026
 
 ## Study focus
 
-This pilot documents a beginner-oriented workflow for describing an archived NASA POWER daily 2-m air-temperature series, three selected MODIS NDVI summaries, and an illustrative exercise in explaining the observations in English, Urdu, and Roman Urdu. It is not a causal estimate of vegetation cooling or a formal comparison of AI performance across languages. The temperature analysis and figures can be rerun; the MODIS extraction workflow and verbatim AI records are not included, so full reproduction is not yet possible.
+This report centers on a beginner-oriented, rerunnable workflow for describing an archived NASA POWER daily 2-m air-temperature series. It also records three reported MODIS NDVI summaries, whose extraction cannot be reproduced from the available files. A multilingual AI explanation exercise is secondary and illustrative, not a test of language performance. The report is not a causal estimate of vegetation cooling.
 
 ## Main descriptive findings
 
@@ -23,7 +23,7 @@ This pilot documents a beginner-oriented workflow for describing an archived NAS
 - The three reported NDVI summaries rise from **0.3074** to **0.3413** to **0.3742**, while their same-date daily mean temperatures fall from **38.76 °C** to **31.10 °C** and then rise to **34.07 °C**. The three listed values match same-date NASA POWER T2M records; the original ±10-day selection is not recorded. This three-pair result does not establish an association or cooling effect.
 - The repository preserves prompt transcriptions and a scoring rubric, but not the original responses or itemized scoring justifications. Earlier reported perfect scores are therefore not independently verifiable and are not treated as findings in the manuscript.
 
-The manuscript's scope is narrow: Lahore already has substantial LST, land-cover, urban heat, and park-cooling literature. This pilot contributes a documented recent point/grid-cell air-temperature workflow paired with three selected NDVI summaries and an illustrative multilingual explanation exercise. The literature discussion is focused, not systematic; the repository does not preserve a database search or selection log. The project remains partially reproducible.
+The manuscript's scope is narrow: Lahore already has substantial LST, land-cover, urban heat, and park-cooling literature. This report contributes a documented recent point/grid-cell air-temperature workflow, accompanied by three reported NDVI summaries and explicit reproducibility limits. The literature discussion is focused, not systematic; the repository does not preserve a database search or selection log. The project remains partially reproducible.
 
 ## Figures
 
@@ -88,7 +88,7 @@ The temperature summary and charts are reproducible from the included CSVs and s
 
 ```bibtex
 @misc{ikram2026lahore,
-  title        = {A Partially Reproducible Multilingual AI-Explanation Pilot},
+  title        = {A Partially Reproducible Descriptive Workflow for Lahore Temperature and Vegetation Data},
   author       = {Ikram, Fatika},
   year         = {2026},
   month        = {December},
@@ -100,4 +100,4 @@ The temperature summary and charts are reproducible from the included CSVs and s
 
 ## License and AI-use disclosure
 
-The repository is released under the [MIT License](LICENSE). NASA POWER and MODIS data remain subject to their respective terms. AI tools supported brainstorming, language editing, translation checks, and the reported explanation exercise. The researcher selected the question, checked the archived data, ran the analysis, and reviewed the interpretation.
+The repository is released under the [MIT License](LICENSE). NASA POWER and MODIS data remain subject to their respective terms. AI tools supported brainstorming, language editing, translation checks, and an earlier reported explanation exercise; the original exercise records and model/version are not preserved. The researcher selected the question, checked the archived data, ran the analysis, and reviewed the interpretation.

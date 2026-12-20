@@ -36,6 +36,6 @@ The repository does not preserve the exact collection item/granule IDs, product 
 
 ## Matching and interpretation
 
-The protocol specifies the nearest NASA POWER daily T2M record within ±10 days of each NDVI summary date. The stored table reports temperature dates equal to the three NDVI dates, so the recorded offsets are zero days. The exact search and tie-breaking implementation is not included; the script plots the archived rows rather than reconstructing their selection.
+The protocol specifies the nearest NASA POWER daily T2M record within ±10 days of each NDVI summary date. The stored table has a single `date` field and does not preserve a separate temperature date or matching offset. The three recorded temperatures happen to match NASA POWER T2M on the NDVI dates, but the original selection and tie-breaking operation cannot be verified. The script checks the same-date values and plots the archived rows; it does not reconstruct the original matching operation.
 
 There are only three pairs. No correlation, regression, p-value, causal claim, or city-wide vegetation trend is supported. NASA POWER T2M is gridded air temperature, not MODIS land-surface temperature. The representative temperature point is not a spatial mean over the vegetation boundary.
